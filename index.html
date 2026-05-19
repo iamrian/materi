@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICT Complete Guide — Inner Circle Trader, Quarterly Theory & Entry Models</title>
+<style>
+  :root{
+    --bg:#0a0d13;
+    --bg-2:#11151d;
+    --bg-3:#161b25;
+    --bg-4:#1c2330;
+    --line:#222936;
+    --line-2:#2a3242;
+    --text:#e6edf3;
+    --muted:#8b97a8;
+    --muted-2:#6b7689;
+    --accent:#5eead4;
+    --accent-2:#a78bfa;
+    --accent-3:#f472b6;
+    --bull:#22c55e;
+    --bear:#ef4444;
+    --warn:#f59e0b;
+    --info:#38bdf8;
+    --A:#3b82f6;
+    --M:#f59e0b;
+    --D:#22c55e;
+    --X:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1140px;margin:0 auto;padding:48px 32px}
+
+  /* Hero */
+  header.hero{
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:56px 44px;
+    background:
+      radial-gradient(ellipse at top right,rgba(94,234,212,.10),transparent 55%),
+      radial-gradient(ellipse at bottom left,rgba(167,139,250,.10),transparent 55%),
+      radial-gradient(ellipse at center,rgba(244,114,182,.05),transparent 70%),
+      var(--bg-2);
+    margin-bottom:48px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";position:absolute;top:-20%;right:-10%;width:300px;height:300px;
+    background:radial-gradient(circle,rgba(94,234,212,.15),transparent 60%);filter:blur(40px);
+  }
+  .eyebrow{color:var(--accent);font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:18px;position:relative}
+  h1{font-size:48px;line-height:1.1;margin:0 0 20px;font-weight:800;letter-spacing:-.025em;position:relative}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:18px;margin:0;max-width:760px;position:relative}
+  .meta{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap;color:var(--muted);font-size:14px;position:relative}
+  .meta b{color:var(--text);font-weight:600}
+
+  /* TOC */
+  nav.toc{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin-bottom:56px}
+  nav.toc h3{margin:0 0 16px;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  nav.toc .toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 32px}
+  nav.toc a{color:var(--text);text-decoration:none;font-size:14.5px;display:flex;align-items:center;gap:10px;padding:6px 0;border-radius:6px;transition:color .15s}
+  nav.toc a:hover{color:var(--accent)}
+  nav.toc a .num{color:var(--accent);font-family:"SF Mono",Menlo,monospace;font-size:12px;min-width:24px;font-weight:600}
+
+  /* Sections */
+  section{margin-bottom:72px;scroll-margin-top:24px}
+  h2{font-size:32px;margin:0 0 10px;letter-spacing:-.015em;font-weight:800}
+  h2::before{content:"";display:block;width:42px;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:3px;margin-bottom:16px}
+  h3{font-size:21px;margin:36px 0 14px;color:var(--text);font-weight:700;letter-spacing:-.005em}
+  h4{font-size:14px;margin:22px 0 8px;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+  p{margin:0 0 14px;color:#c9d4e0}
+  ul,ol{margin:0 0 16px;padding-left:24px;color:#c9d4e0}
+  li{margin-bottom:8px}
+  strong{color:var(--text)}
+  .lead{font-size:17px;color:#d3dde9}
+
+  /* Code & inline */
+  code,kbd{font-family:"SF Mono",Menlo,Consolas,monospace;background:var(--bg-3);padding:2px 8px;border-radius:5px;font-size:.88em;color:var(--accent)}
+  pre{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+  pre code{background:none;padding:0;color:#cbd5e1;font-size:13.5px}
+
+  /* Layout helpers */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:768px){.grid-2,.grid-3,.grid-4,nav.toc .toc-grid{grid-template-columns:1fr}h1{font-size:34px}.wrap{padding:28px 18px}header.hero{padding:36px 24px}}
+
+  /* Cards */
+  .card{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:24px;transition:border-color .2s}
+  .card:hover{border-color:var(--line-2)}
+  .card h4{margin-top:0}
+  .card-accent{border-left:3px solid var(--accent)}
+
+  /* Pills */
+  .pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .pill.A{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.3)}
+  .pill.M{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
+  .pill.D{background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.3)}
+  .pill.X{background:rgba(167,139,250,.15);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)}
+  .pill.bull{background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.3)}
+  .pill.bear{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+  .pill.neutral{background:var(--bg-3);color:var(--muted);border:1px solid var(--line-2)}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:var(--bg-2);border-radius:10px;overflow:hidden}
+  th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:1.2px;background:var(--bg-3)}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:rgba(94,234,212,.03)}
+
+  /* Callouts */
+  .callout{border-left:3px solid var(--accent);background:rgba(94,234,212,.05);padding:18px 22px;border-radius:0 10px 10px 0;margin:22px 0}
+  .callout.warn{border-color:var(--warn);background:rgba(245,158,11,.05)}
+  .callout.danger{border-color:var(--bear);background:rgba(239,68,68,.05)}
+  .callout.info{border-color:var(--info);background:rgba(56,189,248,.05)}
+  .callout.success{border-color:var(--bull);background:rgba(34,197,94,.05)}
+  .callout strong:first-child{display:block;margin-bottom:8px;letter-spacing:1.5px;text-transform:uppercase;font-size:11.5px;color:var(--accent);font-weight:700}
+  .callout.warn strong:first-child{color:var(--warn)}
+  .callout.danger strong:first-child{color:var(--bear)}
+  .callout.info strong:first-child{color:var(--info)}
+  .callout.success strong:first-child{color:var(--bull)}
+
+  /* SVG diagrams */
+  svg.diagram{width:100%;height:auto;display:block;margin:28px 0;background:var(--bg-3);border:1px solid var(--line);border-radius:14px}
+
+  /* Steps */
+  .step{display:flex;gap:18px;margin-bottom:22px}
+  .step-num{flex-shrink:0;width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0e14;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+  .step-body{flex:1}
+  .step-body h4{margin:8px 0 8px;color:var(--text);text-transform:none;letter-spacing:0;font-size:17px}
+
+  /* Scenario boxes */
+  .scenario{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.75;color:#cbd5e1;white-space:pre-wrap}
+  .scenario .green{color:#86efac;font-weight:600}
+  .scenario .red{color:#fca5a5;font-weight:600}
+  .scenario .yellow{color:#fcd34d;font-weight:600}
+  .scenario .cyan{color:#5eead4;font-weight:600}
+  .scenario .pink{color:#f9a8d4;font-weight:600}
+  .scenario .gray{color:#94a3b8}
+
+  /* Section divider */
+  .sect-divider{display:flex;align-items:center;gap:14px;margin:8px 0 24px}
+  .sect-divider .badge-num{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0e14;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .sect-divider .label{color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+
+  /* Hero badges */
+  .hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+  .hero-badges .badge{padding:5px 11px;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.2);border-radius:6px;font-size:12px;color:var(--accent);font-weight:600}
+
+  footer{border-top:1px solid var(--line);padding-top:32px;margin-top:80px;color:var(--muted);font-size:13px;text-align:center}
+  .badge{display:inline-block;padding:4px 10px;background:var(--bg-3);border:1px solid var(--line);border-radius:6px;font-size:12px;color:var(--muted);margin:0 4px 4px 0}
+
+  /* Highlight */
+  mark{background:rgba(245,158,11,.2);color:#fcd34d;padding:1px 6px;border-radius:4px}
+
+  /* Glossary */
+  .glossary dt{font-weight:700;color:var(--accent);margin-top:14px;font-size:14px}
+  .glossary dd{margin:4px 0 0 0;color:#c9d4e0;font-size:14.5px}
+
+  /* Print */
+  @media print{
+    body{background:#fff;color:#000}
+    .wrap{padding:0;max-width:100%}
+    header.hero{break-after:page;background:#fff;border-color:#ccc}
+    section{break-inside:avoid}
+    svg.diagram{break-inside:avoid;background:#fff;border-color:#ccc}
+    .card{background:#fafafa;border-color:#ddd}
+    table{background:#fff}
+    th{background:#f5f5f5;color:#444}
+    pre{background:#f5f5f5;border-color:#ddd}
+    pre code{color:#222}
+    p,li,td{color:#222}
+    h1,h2,h3,h4{color:#000}
+    .callout{background:#fafafa}
+    nav.toc{background:#fafafa;border-color:#ddd;break-after:page}
+    nav.toc a{color:#222}
+    .sub,.meta,.lead{color:#444}
+    .muted,nav.toc h3{color:#666}
+  }
+
+
+  /* ===== Vercel-ready UI polish by ChatGPT ===== */
+  :root{
+    color-scheme: dark;
+    --glass: rgba(17, 21, 29, .72);
+    --glass-2: rgba(22, 27, 37, .72);
+    --shadow: 0 24px 80px rgba(0,0,0,.35);
+    --shadow-soft: 0 14px 40px rgba(0,0,0,.22);
+    --radius-xl: 28px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(circle at 12% 8%, rgba(94,234,212,.13), transparent 28rem),
+      radial-gradient(circle at 88% 0%, rgba(167,139,250,.16), transparent 32rem),
+      radial-gradient(circle at 50% 45%, rgba(244,114,182,.06), transparent 34rem),
+      linear-gradient(180deg,#080b11 0%, #0a0d13 36%, #080b11 100%);
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.28;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(to bottom, #000 0%, transparent 75%);
+  }
+  .progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));z-index:1000;box-shadow:0 0 24px rgba(94,234,212,.55)}
+  .topbar{position:sticky;top:12px;z-index:999;max-width:1140px;margin:12px auto 0;padding:0 32px;pointer-events:none}
+  .topbar-inner{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(10,13,19,.72);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(18px);box-shadow:var(--shadow-soft);border-radius:999px;padding:10px 12px 10px 18px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .brand-dot{width:12px;height:12px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 20px rgba(94,234,212,.8)}
+  .top-actions{display:flex;align-items:center;gap:8px;min-width:0}
+  .search{width:min(330px,38vw);border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.055);color:var(--text);border-radius:999px;padding:11px 14px;outline:none;font:inherit;font-size:13.5px;transition:.2s}
+  .search:focus{border-color:rgba(94,234,212,.55);box-shadow:0 0 0 4px rgba(94,234,212,.08)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--text);text-decoration:none;border-radius:999px;padding:10px 14px;font-size:13.5px;font-weight:700;transition:.18s;cursor:pointer;white-space:nowrap}
+  .btn:hover{transform:translateY(-1px);border-color:rgba(94,234,212,.45);background:rgba(94,234,212,.09)}
+  .btn.primary{border:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#061018;box-shadow:0 10px 28px rgba(94,234,212,.18)}
+  .wrap{position:relative;padding-top:32px}
+  header.hero{border-radius:var(--radius-xl);box-shadow:var(--shadow);border-color:rgba(255,255,255,.10);padding:72px 54px;background:linear-gradient(135deg,rgba(17,21,29,.96),rgba(17,21,29,.72)),radial-gradient(ellipse at top right,rgba(94,234,212,.22),transparent 58%),radial-gradient(ellipse at bottom left,rgba(167,139,250,.22),transparent 58%)}
+  header.hero::after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 35%,rgba(94,234,212,.12));mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);padding:1px;mask-composite:exclude}
+  h1{font-size:clamp(42px,7vw,78px);max-width:850px}
+  .sub{font-size:clamp(16px,2vw,20px);max-width:860px;color:#b9c6d6}
+  .hero-badges .badge,.badge{backdrop-filter:blur(10px);border-color:rgba(255,255,255,.10)}
+  nav.toc,.card,table,pre,svg.diagram,.scenario{background:var(--glass);border-color:rgba(255,255,255,.09);box-shadow:0 12px 36px rgba(0,0,0,.14);backdrop-filter:blur(12px)}
+  nav.toc{border-radius:22px;padding:30px;margin-bottom:64px}
+  nav.toc .toc-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  nav.toc a{padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid transparent}
+  nav.toc a:hover,nav.toc a.active{color:var(--accent);background:rgba(94,234,212,.07);border-color:rgba(94,234,212,.18)}
+  section{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent);border:1px solid rgba(255,255,255,.055);border-radius:24px;padding:28px;box-shadow:0 20px 70px rgba(0,0,0,.12);scroll-margin-top:92px}
+  section:target{border-color:rgba(94,234,212,.3);box-shadow:0 0 0 4px rgba(94,234,212,.08),0 20px 70px rgba(0,0,0,.12)}
+  .card{border-radius:18px;transform:translateZ(0)}
+  .card:hover{transform:translateY(-3px);border-color:rgba(94,234,212,.25);box-shadow:0 18px 56px rgba(0,0,0,.26)}
+  h2{font-size:clamp(28px,4vw,42px)}
+  table{display:block;overflow-x:auto;border-radius:16px}
+  th{background:rgba(255,255,255,.055)}
+  svg.diagram{border-radius:20px}
+  .callout{border-radius:16px;border-left-width:0;border:1px solid rgba(94,234,212,.18);background:linear-gradient(135deg,rgba(94,234,212,.08),rgba(255,255,255,.025))}
+  .callout.warn{border-color:rgba(245,158,11,.24)} .callout.danger{border-color:rgba(239,68,68,.24)} .callout.info{border-color:rgba(56,189,248,.24)} .callout.success{border-color:rgba(34,197,94,.24)}
+  .floating-tools{position:fixed;right:20px;bottom:20px;z-index:999;display:flex;flex-direction:column;gap:10px}
+  .float-btn{width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(10,13,19,.78);color:var(--text);backdrop-filter:blur(14px);box-shadow:var(--shadow-soft);cursor:pointer;font-weight:900}
+  .float-btn:hover{border-color:rgba(94,234,212,.5);color:var(--accent)}
+  .hidden-by-search{display:none!important}
+  .no-results{display:none;margin:0 0 30px;padding:18px 20px;border:1px solid rgba(245,158,11,.25);background:rgba(245,158,11,.08);border-radius:18px;color:#fcd34d}
+  .no-results.show{display:block}
+  @media (max-width:980px){nav.toc .toc-grid{grid-template-columns:repeat(2,1fr)}.topbar{padding:0 18px}.search{width:32vw}}
+  @media (max-width:768px){.topbar{top:8px;margin-top:8px}.topbar-inner{border-radius:22px;align-items:stretch;flex-direction:column}.brand{padding:4px 4px 0}.top-actions{width:100%}.search{width:100%;flex:1}.btn.primary{display:none}.wrap{padding-top:20px}.meta{gap:12px}.meta div{width:100%}section{padding:20px;border-radius:20px}nav.toc .toc-grid{grid-template-columns:1fr}header.hero{padding:42px 24px}.floating-tools{right:14px;bottom:14px}.float-btn{width:42px;height:42px;border-radius:14px}}
+
+</style>
+</head>
+<body id="top">
+<div class="progress-bar" id="progressBar"></div>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="ICT Guide Home"><span class="brand-dot"></span><span>ICT Guide</span></a>
+    <div class="top-actions">
+      <input class="search" id="sectionSearch" type="search" placeholder="Cari materi: FVG, OB, Killzone..." aria-label="Cari materi">
+      <a class="btn primary" href="#cheatsheet">Cheatsheet</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Smart Money Concepts · Complete Guide</div>
+  <h1>ICT <span class="grad">Complete Guide</span></h1>
+  <p class="sub">Panduan lengkap <b>Inner Circle Trader</b> framework: market structure, liquidity, order blocks, FVG, OTE, Power of Three, Killzones, Macros, <b>Quarterly Theory by Daye</b>, <b>SSMT</b>, dan semua entry model.</p>
+  <div class="hero-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;position:relative">
+    <a class="btn primary" href="#playbook">Mulai dari Playbook</a>
+    <a class="btn" href="#cheatsheet">Lihat Cheatsheet</a>
+    <a class="btn" href="#glossary">Kamus Istilah</a>
+  </div>
+  <div class="hero-badges">
+    <span class="badge">Market Structure</span>
+    <span class="badge">Liquidity</span>
+    <span class="badge">Order Blocks</span>
+    <span class="badge">FVG</span>
+    <span class="badge">PO3</span>
+    <span class="badge">OTE</span>
+    <span class="badge">Killzones</span>
+    <span class="badge">Macros</span>
+    <span class="badge">Quarterly Theory</span>
+    <span class="badge">SSMT</span>
+    <span class="badge">Silver Bullet</span>
+    <span class="badge">Judas Swing</span>
+    <span class="badge">Turtle Soup</span>
+  </div>
+  <div class="meta">
+    <div><b>Author:</b> Michael J. Huddleston (ICT)</div>
+    <div><b>Quarterly Theory by:</b> TraderDaye</div>
+    <div><b>Bahasa:</b> Indonesia</div>
+    <div><b>Versi:</b> 2.0 — Complete</div>
+  </div>
+</header>
+
+<div class="no-results" id="noResults">Tidak ada section yang cocok. Coba kata kunci lain seperti “liquidity”, “FVG”, “OTE”, atau “NY AM”.</div>
+
+<nav class="toc">
+  <h3>Daftar Isi</h3>
+  <div class="toc-grid">
+    <a href="#intro"><span class="num">01</span> Pengantar ICT &amp; Smart Money</a>
+    <a href="#structure"><span class="num">02</span> Market Structure (BOS, MSS, CHoCH)</a>
+    <a href="#liquidity"><span class="num">03</span> Liquidity Concepts</a>
+    <a href="#pd"><span class="num">04</span> Premium &amp; Discount</a>
+    <a href="#orderblock"><span class="num">05</span> Order Blocks &amp; Breakers</a>
+    <a href="#fvg"><span class="num">06</span> Fair Value Gap (FVG, IFVG, BPR)</a>
+    <a href="#imbalance"><span class="num">07</span> Imbalance &amp; Liquidity Voids</a>
+    <a href="#ote"><span class="num">08</span> Optimal Trade Entry (OTE)</a>
+    <a href="#po3"><span class="num">09</span> Power of Three (AMD)</a>
+    <a href="#qt"><span class="num">10</span> Quarterly Theory (Daye)</a>
+    <a href="#killzones"><span class="num">11</span> Killzones</a>
+    <a href="#macros"><span class="num">12</span> ICT Macros</a>
+    <a href="#smt"><span class="num">13</span> SMT &amp; SSMT Divergence</a>
+    <a href="#correlation"><span class="num">14</span> Asset Correlation</a>
+    <a href="#silverbullet"><span class="num">15</span> Silver Bullet Strategy</a>
+    <a href="#judas"><span class="num">16</span> Judas Swing</a>
+    <a href="#turtlesoup"><span class="num">17</span> Turtle Soup</a>
+    <a href="#models"><span class="num">18</span> Entry Models Lengkap</a>
+    <a href="#bias"><span class="num">19</span> Daily Bias &amp; Draw On Liquidity</a>
+    <a href="#risk"><span class="num">20</span> Risk Management ICT</a>
+    <a href="#playbook"><span class="num">21</span> Playbook Praktis</a>
+    <a href="#pitfalls"><span class="num">22</span> Pitfalls &amp; Common Mistakes</a>
+    <a href="#cheatsheet"><span class="num">23</span> Cheatsheet</a>
+    <a href="#glossary"><span class="num">24</span> Glossary</a>
+  </div>
+</nav>
+
+<section id="intro">
+  <div class="sect-divider"><div class="badge-num">01</div><div class="label">Foundation</div></div>
+  <h2>Pengantar ICT &amp; Smart Money Concepts</h2>
+  <p class="lead"><strong>Inner Circle Trader (ICT)</strong> adalah framework trading yang dikembangkan oleh <strong>Michael J. Huddleston</strong> sejak awal 2000-an. Inti idenya: market tidak random, melainkan digerakkan oleh "smart money" (institusi besar, market makers, bank sentral) yang meninggalkan jejak terstruktur di chart — jejak yang bisa dibaca kalau tahu cara melihatnya.</p>
+
+  <h3>Filosofi Dasar</h3>
+  <ul>
+    <li><strong>Price delivers.</strong> Harga bergerak dari satu liquidity ke liquidity lain. Tugas trader: petakan dari mana ke mana.</li>
+    <li><strong>Time &gt; price.</strong> Kapan terjadi lebih penting dari berapa harganya. Killzones, macros, dan quarterly cycles menentukan timing.</li>
+    <li><strong>Manipulation is normal.</strong> Smart money sengaja bikin retail trader salah arah dulu (judas swing) sebelum gerakan sebenarnya.</li>
+    <li><strong>Liquidity is the fuel.</strong> Setiap pergerakan butuh likuiditas. Stop loss retail = bahan bakar smart money.</li>
+  </ul>
+
+  <h3>Cara Smart Money Bekerja (Versi Sederhana)</h3>
+  <div class="grid-3">
+    <div class="card card-accent">
+      <h4>1. Accumulation</h4>
+      <p style="margin:0;font-size:14px">Institusi mengumpulkan posisi di range konsolidasi tanpa bikin harga lari kemana-mana.</p>
+    </div>
+    <div class="card card-accent">
+      <h4>2. Manipulation</h4>
+      <p style="margin:0;font-size:14px">Push harga ke arah berlawanan untuk grab liquidity (sweep stops retail).</p>
+    </div>
+    <div class="card card-accent">
+      <h4>3. Distribution</h4>
+      <p style="margin:0;font-size:14px">Lepas posisi (atau lanjut akumulasi) dengan momentum besar ke arah sebenarnya.</p>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <strong>ICT vs Trading Tradisional</strong>
+    Indikator klasik (RSI, MACD, MA) adalah turunan dari harga — telat. ICT fokus ke <em>struktur harga itu sendiri</em>: di mana liquidity tersimpan, di mana smart money meninggalkan jejak, kapan timing-nya tepat. Hasilnya: lebih presisi, tapi butuh effort belajar awal yang serius.
+  </div>
+</section>
+
+<section id="structure">
+  <div class="sect-divider"><div class="badge-num">02</div><div class="label">Market Structure</div></div>
+  <h2>Market Structure — BOS, MSS, CHoCH</h2>
+  <p class="lead">Sebelum masuk ke konsep advanced, kuasai dulu cara membaca struktur. Tanpa ini, semua entry model jadi tebak-tebakan.</p>
+
+  <h3>Bullish vs Bearish Structure</h3>
+  <table>
+    <thead><tr><th>Tipe</th><th>Pola</th><th>Konfirmasi</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill bull">Bullish</span></td><td>Higher Highs (HH) + Higher Lows (HL)</td><td>Setiap swing bikin high baru sebelum bikin low baru</td></tr>
+      <tr><td><span class="pill bear">Bearish</span></td><td>Lower Highs (LH) + Lower Lows (LL)</td><td>Setiap swing bikin low baru sebelum bikin high baru</td></tr>
+      <tr><td><span class="pill neutral">Ranging</span></td><td>Equal Highs/Lows</td><td>Konsolidasi, accumulation phase</td></tr>
+    </tbody>
+  </table>
+
+  <h3>BOS — Break of Structure</h3>
+  <p>Konfirmasi <strong>continuation</strong> trend. Harga break swing high (bullish BOS) atau swing low (bearish BOS) yang searah trend sebelumnya.</p>
+
+  <h3>MSS / CHoCH — Market Structure Shift / Change of Character</h3>
+  <p>Konfirmasi <strong>reversal</strong>. Harga break swing yang melawan trend sebelumnya. MSS dan CHoCH sering dipakai bergantian, tapi nuansanya:</p>
+  <ul>
+    <li><strong>CHoCH (Change of Character):</strong> first sign of reversal — harga break struktur kecil yang melawan trend.</li>
+    <li><strong>MSS (Market Structure Shift):</strong> konfirmasi penuh — harga break struktur signifikan, biasanya disertai displacement candle.</li>
+  </ul>
+
+  <svg class="diagram" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+    <text x="450" y="24" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">BOS vs MSS / CHoCH</text>
+    <!-- Bullish BOS -->
+    <text x="40" y="60" fill="#86efac" font-size="13" font-weight="700">Bullish BOS (Continuation)</text>
+    <path d="M 50,150 L 110,120 L 150,140 L 220,90 L 270,110 L 340,60" stroke="#22c55e" stroke-width="2.5" fill="none"/>
+    <line x1="220" y1="90" x2="340" y2="90" stroke="#22c55e" stroke-dasharray="4,4" stroke-width="1"/>
+    <text x="345" y="94" fill="#86efac" font-size="11">prev high</text>
+    <circle cx="220" cy="90" r="4" fill="#22c55e"/>
+    <text x="320" y="50" fill="#86efac" font-size="11" font-weight="600">BOS ↑</text>
+
+    <!-- MSS bearish -->
+    <text x="490" y="60" fill="#fca5a5" font-size="13" font-weight="700">Bearish MSS / CHoCH (Reversal)</text>
+    <path d="M 500,150 L 560,110 L 600,130 L 670,80 L 720,160 L 780,200 L 850,240" stroke="#ef4444" stroke-width="2.5" fill="none"/>
+    <line x1="600" y1="130" x2="780" y2="130" stroke="#ef4444" stroke-dasharray="4,4"/>
+    <text x="785" y="134" fill="#fca5a5" font-size="11">prev low</text>
+    <circle cx="600" cy="130" r="4" fill="#ef4444"/>
+    <text x="740" y="240" fill="#fca5a5" font-size="11" font-weight="600">MSS ↓</text>
+
+    <!-- Notes -->
+    <text x="40" y="220" fill="#8b97a8" font-size="12" font-weight="600">Bullish trend: HH + HL. Setiap break HH = BOS confirmation.</text>
+    <text x="40" y="240" fill="#8b97a8" font-size="12">Saat HH terakhir gagal di-break tapi LL break duluan = MSS bearish (reversal).</text>
+
+    <text x="40" y="290" fill="#fcd34d" font-size="12" font-weight="600">Aturan praktis:</text>
+    <text x="40" y="310" fill="#cbd5e1" font-size="11.5">• BOS searah trend = konfirmasi lanjut, cari entry pullback.</text>
+    <text x="40" y="328" fill="#cbd5e1" font-size="11.5">• MSS melawan trend = sinyal reversal, tunggu setup baru di arah baru.</text>
+    <text x="40" y="346" fill="#cbd5e1" font-size="11.5">• MSS yang valid biasanya disertai displacement candle (impulsive break).</text>
+  </svg>
+
+  <h3>Internal vs External Structure</h3>
+  <ul>
+    <li><strong>External:</strong> swing point besar di HTF (1H, 4H, daily). Inilah yang dipakai untuk bias.</li>
+    <li><strong>Internal:</strong> swing kecil di LTF (1m, 5m, 15m). Dipakai untuk timing entry.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Workflow Standar</strong>
+    Tentukan bias dari struktur HTF → tunggu sweep liquidity → cari MSS di LTF sebagai trigger entry → eksekusi di OB / FVG dari MSS itu.
+  </div>
+</section>
+
+<section id="liquidity">
+  <div class="sect-divider"><div class="badge-num">03</div><div class="label">Liquidity</div></div>
+  <h2>Liquidity Concepts</h2>
+  <p class="lead">Liquidity = bahan bakar pergerakan harga. Smart money butuh liquidity untuk fill posisi besar tanpa slippage. Karena itu mereka selalu mendorong harga ke area di mana stop loss retail menumpuk.</p>
+
+  <h3>Jenis Liquidity</h3>
+  <table>
+    <thead><tr><th>Jenis</th><th>Lokasi</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Buy-side Liquidity (BSL)</strong></td><td>Di atas swing high, equal highs, trendline highs</td><td>Stop loss seller numpuk di sini. Smart money push naik untuk grab.</td></tr>
+      <tr><td><strong>Sell-side Liquidity (SSL)</strong></td><td>Di bawah swing low, equal lows, trendline lows</td><td>Stop loss buyer numpuk di sini. Smart money push turun untuk grab.</td></tr>
+      <tr><td><strong>Internal Liquidity</strong></td><td>Di dalam range (FVG, OB belum di-mitigate)</td><td>Inefficiency yang biasanya akan diisi sebelum harga lanjut.</td></tr>
+      <tr><td><strong>External Liquidity</strong></td><td>Di luar range besar (PDH, PDL, weekly H/L)</td><td>Target HTF — biasanya jadi draw on liquidity.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Liquidity Pools yang Sering Disapu</h3>
+  <ul>
+    <li><strong>Asia High/Low</strong> — sering disapu di London session</li>
+    <li><strong>London High/Low</strong> — sering disapu di NY AM</li>
+    <li><strong>Previous Day High/Low (PDH/PDL)</strong> — target intraday klasik</li>
+    <li><strong>Previous Week High/Low (PWH/PWL)</strong> — draw HTF</li>
+    <li><strong>Equal Highs / Equal Lows</strong> — magnet kuat, hampir selalu disapu</li>
+    <li><strong>Trendline Liquidity</strong> — di sepanjang trendline retail</li>
+    <li><strong>Premarket High/Low</strong> — sering disapu di first 30 minutes NY open</li>
+  </ul>
+
+  <svg class="diagram" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+    <text x="450" y="24" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">Liquidity Sweep — Stop Hunt Visualization</text>
+    <!-- Equal highs -->
+    <line x1="100" y1="80" x2="500" y2="80" stroke="#fcd34d" stroke-dasharray="4,4" stroke-width="1.5"/>
+    <text x="510" y="84" fill="#fcd34d" font-size="11" font-weight="600">Equal Highs (BSL)</text>
+    <text x="510" y="100" fill="#fcd34d" font-size="10">stops menumpuk di atas</text>
+    <!-- Price path -->
+    <path d="M 80,180 L 130,90 L 180,120 L 230,85 L 290,110 L 350,82 L 430,160 L 500,55 L 540,90 L 600,200 L 700,160 L 780,250 L 850,220" stroke="#5eead4" stroke-width="2.5" fill="none"/>
+    <!-- Sweep marker -->
+    <circle cx="500" cy="55" r="6" fill="#ef4444"/>
+    <text x="510" y="50" fill="#fca5a5" font-size="11" font-weight="600">SWEEP ↑</text>
+    <text x="510" y="64" fill="#fca5a5" font-size="10">harga break, isi stop, lalu reverse</text>
+    <!-- After sweep arrow -->
+    <path d="M 500,55 L 540,90 L 600,200" stroke="#ef4444" stroke-width="2" fill="none" opacity=".6"/>
+    <text x="600" y="220" fill="#fca5a5" font-size="11" font-weight="600">→ reversal turun setelah sweep</text>
+    <!-- Bottom -->
+    <text x="80" y="290" fill="#8b97a8" font-size="11.5">Pola klasik: equal highs jadi magnet → harga sweep sedikit di atas → langsung reverse.</text>
+    <text x="80" y="308" fill="#8b97a8" font-size="11.5">Trader yang naro stop di atas equal highs jadi "fuel" gerakan turun berikutnya.</text>
+  </svg>
+
+  <div class="callout warn">
+    <strong>Mindset</strong>
+    Daripada nempatin stop di belakang equal highs/lows, cari area di luar liquidity pool. Kalau market harus melewati stop kamu sebelum bergerak ke arah trade kamu, itu artinya stop kamu yang jadi bahan bakar — bukan bahan bakar trader lain.
+  </div>
+</section>
+
+<section id="pd">
+  <div class="sect-divider"><div class="badge-num">04</div><div class="label">Premium & Discount</div></div>
+  <h2>Premium &amp; Discount Theory</h2>
+  <p class="lead">ICT pakai Fibonacci range untuk bagi harga jadi <strong>Premium</strong> (50-100% range, mahal) dan <strong>Discount</strong> (0-50%, murah). Aturannya sederhana:</p>
+
+  <ul>
+    <li><strong>Buy at discount</strong> — kalau bias bullish, cari entry di bawah 50% range.</li>
+    <li><strong>Sell at premium</strong> — kalau bias bearish, cari entry di atas 50% range.</li>
+    <li><strong>Equilibrium (50%)</strong> — area "fair value", sering jadi magnet pertama setelah swing.</li>
+  </ul>
+
+  <h3>Cara Mark Range</h3>
+  <ol>
+    <li>Identifikasi swing high &amp; low yang jelas di HTF (4H atau daily).</li>
+    <li>Tarik fib retracement dari low ke high (atau sebaliknya).</li>
+    <li>Mark level: 0.5 (EQ), 0.618-0.786 (OTE zone), 0 dan 1 (extreme).</li>
+  </ol>
+
+  <svg class="diagram" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+    <text x="450" y="24" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">Premium / Discount Range — Bullish Bias</text>
+    <!-- Premium zone -->
+    <rect x="60" y="50" width="780" height="110" fill="#ef4444" opacity=".08" rx="4"/>
+    <text x="70" y="70" fill="#fca5a5" font-size="11" font-weight="700">PREMIUM (sell zone)</text>
+    <!-- Discount zone -->
+    <rect x="60" y="160" width="780" height="110" fill="#22c55e" opacity=".08" rx="4"/>
+    <text x="70" y="180" fill="#86efac" font-size="11" font-weight="700">DISCOUNT (buy zone — for bullish bias)</text>
+    <!-- Lines -->
+    <line x1="60" y1="50" x2="840" y2="50" stroke="#ef4444" stroke-width="1"/>
+    <text x="850" y="54" fill="#fca5a5" font-size="11" text-anchor="end">100% — swing high</text>
+    <line x1="60" y1="105" x2="840" y2="105" stroke="#fcd34d" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="850" y="100" fill="#fcd34d" font-size="11" text-anchor="end">75% — premium discount line</text>
+    <line x1="60" y1="160" x2="840" y2="160" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="850" y="155" fill="#5eead4" font-size="11" text-anchor="end">50% — Equilibrium (EQ)</text>
+    <line x1="60" y1="215" x2="840" y2="215" stroke="#fcd34d" stroke-width="1" stroke-dasharray="3,3"/>
+    <text x="850" y="210" fill="#fcd34d" font-size="11" text-anchor="end">25% — discount premium line (OTE buy)</text>
+    <line x1="60" y1="270" x2="840" y2="270" stroke="#22c55e" stroke-width="1"/>
+    <text x="850" y="266" fill="#86efac" font-size="11" text-anchor="end">0% — swing low</text>
+    <!-- Price path -->
+    <path d="M 60,270 L 130,180 L 200,80 L 280,140 L 360,210 L 440,225 L 510,180 L 580,90 L 660,55 L 740,75 L 820,50" stroke="#5eead4" stroke-width="2" fill="none"/>
+    <!-- Entry marker -->
+    <circle cx="440" cy="225" r="5" fill="#22c55e"/>
+    <text x="450" y="245" fill="#86efac" font-size="11" font-weight="600">entry @ discount</text>
+  </svg>
+
+  <div class="callout">
+    <strong>Tip</strong>
+    Premium/Discount cuma valid kalau range yang dipakai jelas. Kalau market lagi sideways panjang tanpa swing yang clean, skip dulu — tunggu range baru terbentuk.
+  </div>
+</section>
+
+<section id="orderblock">
+  <div class="sect-divider"><div class="badge-num">05</div><div class="label">Order Blocks</div></div>
+  <h2>Order Blocks &amp; Breaker Blocks</h2>
+  <p class="lead"><strong>Order Block (OB)</strong> adalah candle terakhir yang berlawanan arah sebelum displacement candle yang break struktur. Ini area di mana smart money nge-fill posisi. Saat harga balik ke area ini, mereka bakal "defend" — itu yang jadi alasan reaksi sering terjadi di OB.</p>
+
+  <h3>Bullish Order Block</h3>
+  <ul>
+    <li>Cari candle <strong>bearish terakhir</strong> sebelum displacement bullish yang break struktur.</li>
+    <li>Area OB = <strong>body</strong> candle bearish itu (kadang sampai high-nya).</li>
+    <li>Saat harga balik ke OB, expect bounce — entry long dengan SL di bawah low candle OB.</li>
+  </ul>
+
+  <h3>Bearish Order Block</h3>
+  <ul>
+    <li>Candle <strong>bullish terakhir</strong> sebelum displacement bearish yang break struktur.</li>
+    <li>Area OB = body candle bullish itu (kadang sampai low-nya).</li>
+    <li>Saat harga balik, expect rejection — entry short dengan SL di atas high candle OB.</li>
+  </ul>
+
+  <svg class="diagram" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+    <text x="450" y="24" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">Bullish Order Block + Mitigation</text>
+    <!-- Candles representation -->
+    <!-- Up candles -->
+    <rect x="80"  y="180" width="14" height="40" fill="#22c55e"/>
+    <line x1="87" y1="170" x2="87" y2="230" stroke="#22c55e" stroke-width="1"/>
+    <rect x="110" y="170" width="14" height="40" fill="#22c55e"/>
+    <line x1="117" y1="160" x2="117" y2="220" stroke="#22c55e"/>
+    <rect x="140" y="160" width="14" height="50" fill="#22c55e"/>
+    <line x1="147" y1="150" x2="147" y2="220" stroke="#22c55e"/>
+    <!-- Pullback bearish (last bearish before displacement = OB) -->
+    <rect x="170" y="160" width="14" height="60" fill="#ef4444"/>
+    <line x1="177" y1="155" x2="177" y2="225" stroke="#ef4444"/>
+    <rect x="200" y="170" width="14" height="50" fill="#ef4444"/>
+    <line x1="207" y1="165" x2="207" y2="230" stroke="#ef4444"/>
+    <!-- THE ORDER BLOCK candle (last bearish) -->
+    <rect x="230" y="180" width="14" height="50" fill="#ef4444" stroke="#fcd34d" stroke-width="2"/>
+    <line x1="237" y1="170" x2="237" y2="240" stroke="#ef4444"/>
+    <text x="237" y="265" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="700">OB</text>
+    <!-- Displacement up -->
+    <rect x="260" y="120" width="14" height="100" fill="#22c55e"/>
+    <line x1="267" y1="110" x2="267" y2="230" stroke="#22c55e"/>
+    <rect x="290" y="90" width="14" height="60" fill="#22c55e"/>
+    <line x1="297" y1="80" x2="297" y2="155" stroke="#22c55e"/>
+    <rect x="320" y="70" width="14" height="50" fill="#22c55e"/>
+    <line x1="327" y1="60" x2="327" y2="125" stroke="#22c55e"/>
+    <!-- Pullback to OB -->
+    <rect x="350" y="100" width="14" height="40" fill="#ef4444"/>
+    <line x1="357" y1="95" x2="357" y2="145" stroke="#ef4444"/>
+    <rect x="380" y="130" width="14" height="50" fill="#ef4444"/>
+    <line x1="387" y1="125" x2="387" y2="190" stroke="#ef4444"/>
+    <rect x="410" y="160" width="14" height="40" fill="#ef4444"/>
+    <line x1="417" y1="155" x2="417" y2="210" stroke="#ef4444"/>
+    <!-- Tap OB - mitigation -->
+    <rect x="440" y="180" width="14" height="40" fill="#ef4444"/>
+    <line x1="447" y1="175" x2="447" y2="225" stroke="#ef4444"/>
+    <text x="447" y="248" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="700">tap OB</text>
+    <!-- Entry candle (bullish reversal) -->
+    <rect x="470" y="170" width="14" height="40" fill="#22c55e"/>
+    <line x1="477" y1="160" x2="477" y2="220" stroke="#22c55e"/>
+    <!-- Continuation up -->
+    <rect x="500" y="150" width="14" height="30" fill="#22c55e"/>
+    <line x1="507" y1="140" x2="507" y2="190" stroke="#22c55e"/>
+    <rect x="530" y="120" width="14" height="40" fill="#22c55e"/>
+    <line x1="537" y1="110" x2="537" y2="170" stroke="#22c55e"/>
+    <rect x="560" y="90" width="14" height="40" fill="#22c55e"/>
+    <line x1="567" y1="80" x2="567" y2="130" stroke="#22c55e"/>
+    <rect x="590" y="60" width="14" height="40" fill="#22c55e"/>
+    <line x1="597" y1="50" x2="597" y2="100" stroke="#22c55e"/>
+
+    <!-- OB highlight zone -->
+    <rect x="225" y="180" width="240" height="50" fill="#fcd34d" opacity=".15"/>
+    <line x1="225" y1="180" x2="465" y2="180" stroke="#fcd34d" stroke-dasharray="3,3"/>
+    <line x1="225" y1="230" x2="465" y2="230" stroke="#fcd34d" stroke-dasharray="3,3"/>
+
+    <!-- Annotations -->
+    <text x="630" y="160" fill="#86efac" font-size="11" font-weight="600">→ continuation</text>
+    <text x="630" y="180" fill="#cbd5e1" font-size="10">setelah tap OB,</text>
+    <text x="630" y="195" fill="#cbd5e1" font-size="10">harga lanjut bullish</text>
+
+    <text x="80" y="290" fill="#8b97a8" font-size="11.5">1. Cari candle bearish terakhir sebelum displacement bullish (yang break struktur).</text>
+    <text x="80" y="305" fill="#8b97a8" font-size="11.5">2. Mark zone-nya. 3. Entry saat harga balik tap zone, SL di luar candle OB.</text>
+  </svg>
+
+  <h3>Breaker Block</h3>
+  <p>Breaker = OB yang sudah <strong>di-violate</strong> (di-break melewati level-nya), lalu retest dari sisi sebaliknya jadi support/resistance baru.</p>
+  <ul>
+    <li><strong>Bullish breaker:</strong> bearish OB yang ditembus ke atas → retest dari atas jadi support → entry long.</li>
+    <li><strong>Bearish breaker:</strong> bullish OB yang ditembus ke bawah → retest dari bawah jadi resistance → entry short.</li>
+  </ul>
+
+  <h3>Mitigation Block</h3>
+  <p>Mirip breaker, tapi tanpa harus break level OB-nya. Cukup harga balik ke area OB lama yang trend-nya udah berubah, bertindak sebagai supply/demand baru.</p>
+
+  <h3>Refinement OB (untuk LTF entry)</h3>
+  <ul>
+    <li>Pakai OB di HTF (1H/4H) untuk zone besar.</li>
+    <li>Refine dengan OB di LTF (5m/1m) di dalam zone HTF — entry lebih presisi, SL lebih tight.</li>
+    <li>Cara: zoom in ke 1m, cari OB terakhir sebelum displacement di dalam zone HTF.</li>
+  </ul>
+</section>
+
+<section id="fvg">
+  <div class="sect-divider"><div class="badge-num">06</div><div class="label">Fair Value Gap</div></div>
+  <h2>Fair Value Gap (FVG, IFVG, BPR)</h2>
+  <p class="lead"><strong>FVG</strong> adalah inefisiensi 3-candle: gap antara wick candle 1 dan wick candle 3, di mana candle 2 (di tengah) bergerak impulsif tanpa retracement. Ini adalah "imbalance" yang biasanya akan diisi (rebalanced) di masa depan.</p>
+
+  <h3>Bullish FVG</h3>
+  <pre><code>Candle 1: high = X
+Candle 2: bullish impulsive (gap up)
+Candle 3: low = Y, di mana Y &gt; X
+
+Gap [X, Y] = Bullish FVG
+Saat harga balik, isi gap = mitigation,
+sering jadi support → entry long</code></pre>
+
+  <h3>Bearish FVG</h3>
+  <pre><code>Candle 1: low = X
+Candle 2: bearish impulsive (gap down)
+Candle 3: high = Y, di mana Y &lt; X
+
+Gap [Y, X] = Bearish FVG
+Saat harga balik, isi gap = mitigation,
+sering jadi resistance → entry short</code></pre>
+
+  <svg class="diagram" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">
+    <text x="450" y="24" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">Bullish FVG — formation &amp; mitigation</text>
+    <!-- Candle 1 -->
+    <rect x="100" y="150" width="20" height="40" fill="#22c55e"/>
+    <line x1="110" y1="140" x2="110" y2="200" stroke="#22c55e"/>
+    <text x="110" y="220" text-anchor="middle" fill="#8b97a8" font-size="11">C1</text>
+    <line x1="100" y1="140" x2="100" y2="140" stroke="#fcd34d"/>
+    <line x1="100" y1="140" x2="500" y2="140" stroke="#fcd34d" stroke-dasharray="3,3"/>
+    <text x="510" y="144" fill="#fcd34d" font-size="11">C1 high</text>
+
+    <!-- Candle 2 — impulsive -->
+    <rect x="160" y="80" width="20" height="120" fill="#22c55e"/>
+    <line x1="170" y1="60" x2="170" y2="210" stroke="#22c55e"/>
+    <text x="170" y="240" text-anchor="middle" fill="#8b97a8" font-size="11">C2 (impulse)</text>
+
+    <!-- Candle 3 -->
+    <rect x="220" y="60" width="20" height="40" fill="#22c55e"/>
+    <line x1="230" y1="50" x2="230" y2="115" stroke="#22c55e"/>
+    <line x1="220" y1="100" x2="500" y2="100" stroke="#fcd34d" stroke-dasharray="3,3"/>
+    <text x="510" y="104" fill="#fcd34d" font-size="11">C3 low</text>
+    <text x="230" y="220" text-anchor="middle" fill="#8b97a8" font-size="11">C3</text>
+
+    <!-- FVG zone -->
+    <rect x="100" y="100" width="600" height="40" fill="#5eead4" opacity=".15"/>
+    <text x="380" y="125" text-anchor="middle" fill="#5eead4" font-size="13" font-weight="700">FVG Zone (gap)</text>
+
+    <!-- Pullback -->
+    <path d="M 240,80 L 290,70 L 340,90 L 390,110 L 440,130 L 490,140 L 540,130 L 590,90 L 650,60 L 720,50" stroke="#5eead4" stroke-width="2" fill="none"/>
+    <circle cx="490" cy="140" r="5" fill="#fcd34d"/>
+    <text x="500" y="160" fill="#fcd34d" font-size="11" font-weight="600">tap FVG → entry long</text>
+
+    <text x="100" y="265" fill="#8b97a8" font-size="11.5">FVG terbentuk saat harga bergerak terlalu cepat (impulsive). Gap antara C1.high dan C3.low adalah inefficiency.</text>
+  </svg>
+
+  <h3>IFVG — Inversion Fair Value Gap</h3>
+  <p>Saat FVG di-violate (price close di luar FVG), zone-nya berubah fungsi:</p>
+  <ul>
+    <li>Bullish FVG yang di-break ke bawah → jadi <strong>bearish IFVG</strong> (resistance).</li>
+    <li>Bearish FVG yang di-break ke atas → jadi <strong>bullish IFVG</strong> (support).</li>
+  </ul>
+
+  <h3>BPR — Balanced Price Range</h3>
+  <p>Saat ada bullish FVG dan bearish FVG yang saling overlap (di area harga yang sama tapi terbentuk di waktu berbeda dan arah berbeda), pertemuan ini disebut <strong>BPR</strong>. Area BPR sangat kuat — sering jadi turning point besar.</p>
+
+  <h3>Hierarki FVG</h3>
+  <table>
+    <thead><tr><th>Tipe</th><th>Lokasi</th><th>Kekuatan</th></tr></thead>
+    <tbody>
+      <tr><td>FVG biasa</td><td>Mana aja di chart</td><td>Sedang</td></tr>
+      <tr><td>FVG dari displacement candle</td><td>Setelah BOS/MSS</td><td>Kuat</td></tr>
+      <tr><td>FVG di OB zone</td><td>Inside Order Block</td><td>Sangat kuat (confluence)</td></tr>
+      <tr><td>BPR</td><td>Overlap bullish &amp; bearish FVG</td><td>Sangat kuat</td></tr>
+      <tr><td>FVG di killzone &amp; macros window</td><td>Saat London/NY open</td><td>Maksimal</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="imbalance">
+  <div class="sect-divider"><div class="badge-num">07</div><div class="label">Imbalance</div></div>
+  <h2>Imbalance &amp; Liquidity Voids</h2>
+  <p>Konsep yang sering dianggap sama dengan FVG, tapi sebenarnya beda nuansa:</p>
+
+  <ul>
+    <li><strong>Imbalance:</strong> ketidakseimbangan buyer/seller di satu range harga. Mirip FVG tapi konteksnya lebih luas — bisa range 5-10 candle.</li>
+    <li><strong>Liquidity Void (LV):</strong> area kosong yang dibentuk pergerakan vertikal cepat tanpa retracement. Biasanya akan diisi dalam beberapa hari/minggu.</li>
+  </ul>
+
+  <p><strong>Aturan praktis:</strong> imbalance dan liquidity void biasanya <em>partially filled</em>, jarang full filled langsung. Mark-nya untuk target HTF, bukan entry timing.</p>
+</section>
+
+<section id="ote">
+  <div class="sect-divider"><div class="badge-num">08</div><div class="label">OTE</div></div>
+  <h2>Optimal Trade Entry (OTE)</h2>
+  <p class="lead"><strong>OTE</strong> adalah zone retracement Fibonacci antara <strong>61.8% dan 79%</strong> (sweet spot 70.5%) dari swing terakhir. Ini area paling efisien untuk entry continuation.</p>
+
+  <h3>Setup OTE</h3>
+  <ol>
+    <li>Identifikasi swing impulsif terakhir (low → high untuk bullish, high → low untuk bearish).</li>
+    <li>Tarik fib dari swing tersebut.</li>
+    <li>Tunggu retracement masuk zone <strong>61.8% – 79%</strong>.</li>
+    <li>Entry di zone ini, SL di luar swing extreme.</li>
+    <li>Target: 0% (swing high/low original) → -0.27 → -0.62 (extension levels).</li>
+  </ol>
+
+  <h3>OTE Levels (Fibonacci)</h3>
+  <table>
+    <thead><tr><th>Level</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td>0%</td><td>Swing extreme original (start of move)</td></tr>
+      <tr><td>50%</td><td>Equilibrium</td></tr>
+      <tr><td><strong>61.8%</strong></td><td>OTE entry start</td></tr>
+      <tr><td><strong>70.5%</strong></td><td>OTE sweet spot</td></tr>
+      <tr><td><strong>79%</strong></td><td>OTE entry end</td></tr>
+      <tr><td>100%</td><td>End of swing (sebelum retracement)</td></tr>
+      <tr><td>-0.27</td><td>Extension 1 — TP1</td></tr>
+      <tr><td>-0.62</td><td>Extension 2 — TP2</td></tr>
+      <tr><td>-1.0</td><td>Symmetrical — TP runner</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Confluence terbaik</strong>
+    OTE + Order Block + FVG di zone yang sama = setup A+. Tambahkan bias HTF dan timing killzone, dan kamu punya setup yang ICT advocate-nya bilang "high probability".
+  </div>
+</section>
+
+<section id="po3">
+  <div class="sect-divider"><div class="badge-num">09</div><div class="label">Power of Three</div></div>
+  <h2>Power of Three (AMD) — ICT Original</h2>
+  <p class="lead"><strong>PO3</strong> adalah konsep dasar siklus harga ICT: <strong>Accumulation → Manipulation → Distribution</strong>. Quarterly Theory by Daye dibangun di atas konsep ini, tapi dengan tambahan struktur quarter dan timeframe fraktal.</p>
+
+  <h3>Tiga Fase</h3>
+  <div class="grid-3">
+    <div class="card">
+      <span class="pill A">A</span>
+      <h4 style="color:#93c5fd">Accumulation</h4>
+      <p style="margin:0;font-size:14px">Range konsolidasi. Smart money build position. Volume biasanya turun, candle kecil-kecil.</p>
+    </div>
+    <div class="card">
+      <span class="pill M">M</span>
+      <h4 style="color:#fcd34d">Manipulation</h4>
+      <p style="margin:0;font-size:14px">Judas swing. Push palsu untuk grab liquidity. Sering keluar dari range accumulation.</p>
+    </div>
+    <div class="card">
+      <span class="pill D">D</span>
+      <h4 style="color:#86efac">Distribution</h4>
+      <p style="margin:0;font-size:14px">Real expansion. Smart money distribute position dengan momentum besar searah bias HTF.</p>
+    </div>
+  </div>
+
+  <h3>PO3 di Daily Candle</h3>
+  <p>Daily candle bisa dibaca sebagai PO3:</p>
+  <ul>
+    <li><strong>Asia (18:00 — 00:00 NY):</strong> Accumulation — range tipis, harga stuck.</li>
+    <li><strong>London (00:00 — 06:00 NY):</strong> Manipulation — push palsu, sering sweep Asia H/L.</li>
+    <li><strong>NY AM (06:00 — 12:00 NY):</strong> Distribution — real move ke arah bias daily.</li>
+  </ul>
+
+  <svg class="diagram" viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg">
+    <text x="450" y="24" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">PO3 — Bullish Daily Candle</text>
+    <!-- Accumulation -->
+    <rect x="60" y="100" width="200" height="80" fill="#3b82f6" opacity=".5" rx="6"/>
+    <text x="160" y="130" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">A — Asia</text>
+    <text x="160" y="150" text-anchor="middle" fill="#fff" font-size="11">range tipis</text>
+    <text x="160" y="200" text-anchor="middle" fill="#8b97a8" font-size="11">18:00-00:00</text>
+    <!-- Manipulation (down for bullish day) -->
+    <path d="M 260,140 L 320,180 L 380,210 L 440,160" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+    <text x="350" y="100" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">M — London</text>
+    <text x="350" y="118" text-anchor="middle" fill="#fcd34d" font-size="11">judas dump (sweep SSL)</text>
+    <circle cx="380" cy="210" r="5" fill="#ef4444"/>
+    <text x="380" y="228" text-anchor="middle" fill="#fca5a5" font-size="11">sweep low</text>
+    <!-- Distribution (up — real move) -->
+    <path d="M 440,160 L 520,120 L 600,80 L 680,55 L 760,45 L 840,40" stroke="#22c55e" stroke-width="3" fill="none"/>
+    <text x="640" y="100" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">D — NY AM</text>
+    <text x="640" y="118" text-anchor="middle" fill="#86efac" font-size="11">real expansion ↑</text>
+  </svg>
+
+  <div class="callout info">
+    <strong>Perbedaan PO3 vs Quarterly Theory</strong>
+    PO3 fokus ke <em>3 fase</em> di skala daily candle. Quarterly Theory memperluas jadi <em>4 quarter</em> di setiap timeframe (yearly, monthly, weekly, daily, 90-min, 22.5-min) dengan tambahan fase X (reversal/continuation). Quarterly Theory bisa dianggap evolusi dari PO3.
+  </div>
+</section>
+
+<section id="qt">
+  <div class="sect-divider"><div class="badge-num">10</div><div class="label">Quarterly Theory</div></div>
+  <h2>Quarterly Theory by Daye — AMDX &amp; XAMD</h2>
+  <p class="lead">Daye (TraderDaye) memperluas PO3 jadi struktur 4-quarter di semua timeframe. Tiap quarter punya fungsi: <strong>A</strong>ccumulation, <strong>M</strong>anipulation, <strong>D</strong>istribution, atau <strong>X</strong> (Reversal/Continuation).</p>
+
+  <h3>Empat Fungsi Quarter</h3>
+  <div class="grid-4">
+    <div class="card" style="border-color:rgba(59,130,246,.4)">
+      <span class="pill A">A</span>
+      <h4 style="color:#93c5fd">Accumulation</h4>
+      <p style="margin:0;font-size:13.5px">Konsolidasi. Smart money build position diam-diam.</p>
+    </div>
+    <div class="card" style="border-color:rgba(245,158,11,.4)">
+      <span class="pill M">M</span>
+      <h4 style="color:#fcd34d">Manipulation</h4>
+      <p style="margin:0;font-size:13.5px">Judas swing. True open tercipta di sini.</p>
+    </div>
+    <div class="card" style="border-color:rgba(34,197,94,.4)">
+      <span class="pill D">D</span>
+      <h4 style="color:#86efac">Distribution</h4>
+      <p style="margin:0;font-size:13.5px">Real expansion. Arah sebenarnya market.</p>
+    </div>
+    <div class="card" style="border-color:rgba(167,139,250,.4)">
+      <span class="pill X">X</span>
+      <h4 style="color:#c4b5fd">Reversal / Cont.</h4>
+      <p style="margin:0;font-size:13.5px">Bisa balik atau lanjut, tergantung konteks.</p>
+    </div>
+  </div>
+
+  <h3>AMDX — Pola Standar</h3>
+  <pre><code>Q1 → A   Accumulation
+Q2 → M   Manipulation  ← judas, sweep stops
+Q3 → D   Distribution  ← real expansion (sweet spot entry)
+Q4 → X   Reversal / Continuation</code></pre>
+
+  <h3>XAMD — Pola Reversal-Led</h3>
+  <pre><code>Q1 → X   Continuation dari cycle sebelumnya
+Q2 → A   Accumulation
+Q3 → M   Manipulation
+Q4 → D   Distribution  ← real expansion geser ke quarter terakhir</code></pre>
+
+  <svg class="diagram" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg">
+    <text x="450" y="24" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">AMDX vs XAMD — letak fase D menentukan timing</text>
+    <text x="40" y="70" fill="#5eead4" font-size="13" font-weight="700">AMDX</text>
+    <rect x="80"  y="55" width="180" height="40" fill="#3b82f6" opacity=".7" rx="6"/>
+    <rect x="265" y="55" width="180" height="40" fill="#f59e0b" opacity=".7" rx="6"/>
+    <rect x="450" y="55" width="180" height="40" fill="#22c55e" opacity=".9" rx="6"/>
+    <rect x="635" y="55" width="180" height="40" fill="#a78bfa" opacity=".7" rx="6"/>
+    <text x="170" y="80" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q1 · A</text>
+    <text x="355" y="80" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q2 · M</text>
+    <text x="540" y="80" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q3 · D ★</text>
+    <text x="725" y="80" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q4 · X</text>
+    <text x="540" y="115" text-anchor="middle" fill="#86efac" font-size="11">distribution di Q3</text>
+
+    <text x="40" y="180" fill="#5eead4" font-size="13" font-weight="700">XAMD</text>
+    <rect x="80"  y="165" width="180" height="40" fill="#a78bfa" opacity=".7" rx="6"/>
+    <rect x="265" y="165" width="180" height="40" fill="#3b82f6" opacity=".7" rx="6"/>
+    <rect x="450" y="165" width="180" height="40" fill="#f59e0b" opacity=".7" rx="6"/>
+    <rect x="635" y="165" width="180" height="40" fill="#22c55e" opacity=".9" rx="6"/>
+    <text x="170" y="190" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q1 · X</text>
+    <text x="355" y="190" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q2 · A</text>
+    <text x="540" y="190" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q3 · M</text>
+    <text x="725" y="190" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Q4 · D ★</text>
+    <text x="725" y="225" text-anchor="middle" fill="#86efac" font-size="11">distribution di Q4</text>
+  </svg>
+
+  <h3>Penerapan di Semua Timeframe</h3>
+  <table>
+    <thead><tr><th>Skala</th><th>1 Quarter</th><th>Pembagian</th></tr></thead>
+    <tbody>
+      <tr><td><b>Yearly</b></td><td>3 bulan</td><td>Q1: Jan-Mar / Q2: Apr-Jun / Q3: Jul-Sep / Q4: Oct-Dec</td></tr>
+      <tr><td><b>Monthly</b></td><td>1 minggu</td><td>Minggu 1 / 2 / 3 / 4</td></tr>
+      <tr><td><b>Weekly</b></td><td>1 hari</td><td>Senin / Selasa / Rabu / Kamis · (Jumat = X)</td></tr>
+      <tr><td><b>Daily</b></td><td>6 jam</td><td>Asia / London / NY AM / NY PM</td></tr>
+      <tr><td><b>6-Hour</b></td><td>90 menit</td><td>4 blok 90-min per sesi</td></tr>
+      <tr><td><b>90-Minute</b></td><td>22.5 menit</td><td>4 micro-blocks (scalping)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Daily Cycle (NY Time)</h3>
+  <table>
+    <thead><tr><th>Quarter</th><th>Waktu</th><th>Sesi</th><th>Default Function</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill A">Q1</span></td><td>18:00 — 00:00</td><td>Asia</td><td>Accumulation</td></tr>
+      <tr><td><span class="pill M">Q2</span></td><td>00:00 — 06:00</td><td>London</td><td>Manipulation</td></tr>
+      <tr><td><span class="pill D">Q3</span></td><td>06:00 — 12:00</td><td>NY AM</td><td>Distribution ★</td></tr>
+      <tr><td><span class="pill X">Q4</span></td><td>12:00 — 18:00</td><td>NY PM</td><td>Reversal/Cont.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>90-Minute Cycle (NY AM Detail)</h3>
+  <table>
+    <thead><tr><th>Quarter</th><th>Waktu (NY)</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill A">Q1</span></td><td>06:00 — 07:30</td><td>Pre-market accumulation</td></tr>
+      <tr><td><span class="pill M">Q2</span></td><td>07:30 — 09:00</td><td>Manipulation — sweep premarket H/L</td></tr>
+      <tr><td><span class="pill D">Q3</span></td><td>09:00 — 10:30</td><td><b>Sweet spot entry</b> — overlap cash open</td></tr>
+      <tr><td><span class="pill X">Q4</span></td><td>10:30 — 12:00</td><td>Lunch fade — close runner</td></tr>
+    </tbody>
+  </table>
+
+  <h3>True Open Concept</h3>
+  <p>Daye menekankan: <strong>open candle yang terlihat bukan true open</strong>. True open ada di <strong>awal Q2</strong> (setelah Q1 accumulation selesai). Bias diambil dari posisi harga relatif true open setelah manipulation Q2 selesai.</p>
+
+  <ul>
+    <li><b>Yearly TO:</b> 1 April</li>
+    <li><b>Monthly TO:</b> Senin minggu kedua</li>
+    <li><b>Weekly TO:</b> Senin 18:00 NY</li>
+    <li><b>Daily TO:</b> 00:00 NY</li>
+    <li><b>6-hour TO:</b> 1.5 jam setelah sesi mulai</li>
+    <li><b>90-min TO:</b> 22.5 menit setelah cycle mulai</li>
+  </ul>
+
+  <div class="callout success">
+    <strong>Kunci pakai True Open</strong>
+    Setelah Q2 (manipulation) selesai, lihat posisi harga relatif TO. Di atas TO = bias bullish, di bawah TO = bias bearish. Trade arah yang sesuai bias di Q3 atau Q4 (tergantung pola AMDX/XAMD).
+  </div>
+</section>
+
+<section id="killzones">
+  <div class="sect-divider"><div class="badge-num">11</div><div class="label">Killzones</div></div>
+  <h2>ICT Killzones</h2>
+  <p class="lead">Killzone = jendela waktu di mana smart money paling aktif. Volatilitas tinggi, displacement candle sering muncul, dan setup A+ paling banyak ditemukan.</p>
+
+  <h3>Killzones Standar</h3>
+  <table>
+    <thead><tr><th>Killzone</th><th>Waktu (NY)</th><th>Karakteristik</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Asia Killzone</strong></td><td>20:00 — 00:00</td><td>Range terbentuk untuk dipakai sweep di London</td></tr>
+      <tr><td><strong>London Killzone</strong></td><td>02:00 — 05:00</td><td>Judas swing, sweep Asia H/L. Volatilitas tinggi.</td></tr>
+      <tr><td><strong>NY AM Killzone</strong></td><td>07:00 — 10:00</td><td><b>Paling penting.</b> Setup terbaik. Cash open + first hour.</td></tr>
+      <tr><td><strong>London Close Killzone</strong></td><td>10:00 — 12:00</td><td>Reversal terakhir sebelum lunch</td></tr>
+      <tr><td><strong>NY PM Killzone</strong></td><td>13:30 — 16:00</td><td>EOD push, sering reversal di akhir hari</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Aturan Trading di Killzone</h3>
+  <ul>
+    <li>Hanya trade <strong>setup A+</strong> di luar killzone. Setup biasa? Tunggu killzone.</li>
+    <li>Setup di <strong>NY AM Killzone</strong> = highest probability.</li>
+    <li>Hindari force entry di luar killzone — volatilitas rendah, slippage tinggi, manipulasi smart money minim.</li>
+    <li>Setiap killzone punya "personality" sendiri — jangan pakai strategi yang sama di Asia (range) dan NY AM (trend).</li>
+  </ul>
+</section>
+
+<section id="macros">
+  <div class="sect-divider"><div class="badge-num">12</div><div class="label">Macros</div></div>
+  <h2>ICT Macros</h2>
+  <p class="lead">ICT Macros adalah window 20-menit di mana algoritma yang menggerakkan harga "boot up" — gerakan biasanya impulsive, displacement jelas, dan setup ICT klasik (FVG, OB, sweep) muncul dalam bentuk paling murni.</p>
+
+  <h3>Daftar Macros (NY Time)</h3>
+  <table>
+    <thead><tr><th>Macro</th><th>Waktu</th><th>Sesi</th></tr></thead>
+    <tbody>
+      <tr><td>London Macro 1</td><td>02:33 — 03:00</td><td>London</td></tr>
+      <tr><td>London Macro 2</td><td>04:03 — 04:30</td><td>London</td></tr>
+      <tr><td><strong>NY AM Macro 1</strong></td><td>08:50 — 09:10</td><td>NY pre-open ★</td></tr>
+      <tr><td><strong>NY AM Macro 2</strong></td><td>09:50 — 10:10</td><td>NY post-open ★</td></tr>
+      <tr><td>NY AM Macro 3</td><td>10:50 — 11:10</td><td>NY late-morning</td></tr>
+      <tr><td>NY Lunch Macro</td><td>11:50 — 12:10</td><td>Lunch</td></tr>
+      <tr><td>NY PM Macro 1</td><td>13:10 — 13:40</td><td>NY PM open</td></tr>
+      <tr><td>NY PM Macro 2</td><td>15:15 — 15:45</td><td>EOD push</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout info">
+    <strong>Mengapa Macros Penting</strong>
+    Selama macro window, algoritma memang dirancang untuk "deliver price" ke target liquidity. Hampir setiap macro selalu menghasilkan displacement candle, sweep, atau reaction di OB/FVG. Kalau kamu cuma punya 30 menit per hari untuk trade, gunakan <strong>NY AM Macro 1 (08:50-09:10)</strong> atau <strong>NY AM Macro 2 (09:50-10:10)</strong> — itu sudah cukup.
+  </div>
+
+  <h3>Macros + Quarterly Theory Confluence</h3>
+  <p>NY AM Macro 1 (08:50-09:10) jatuh tepat di transisi <strong>akhir Q2 → awal Q3</strong> dari 90-minute cycle NY AM. Ini bukan kebetulan — ini sweet spot di mana manipulation berakhir dan distribution dimulai. Macro confirmasinya, QT timing-nya.</p>
+</section>
+
+<section id="smt">
+  <div class="sect-divider"><div class="badge-num">13</div><div class="label">SMT & SSMT</div></div>
+  <h2>SMT &amp; SSMT Divergence</h2>
+  <p class="lead"><strong>SMT (Smart Money Technique)</strong> divergence: dua asset correlated bergerak tidak sinkron — satu bikin extreme baru (HH/LL), satunya gagal. Ini sinyal bahwa smart money lagi grab liquidity di satu sisi tapi tidak follow-through di sisi lain.</p>
+
+  <h3>Bentuk SMT</h3>
+  <pre><code>BULLISH SMT
+NQ    bikin LL (lower low)   ← sweep liquidity bawah
+ES    gagal bikin LL          ← higher low / equal low
+                            = divergence bullish
+
+BEARISH SMT
+ES    bikin HH (higher high)  ← sweep liquidity atas
+NQ    gagal bikin HH          ← lower high / equal high
+                            = divergence bearish</code></pre>
+
+  <h3>SSMT — Sequential SMT (Versi Daye)</h3>
+  <p>SSMT adalah evolusi SMT klasik. Bedanya: divergence dibandingkan <strong>per quarter</strong>, bukan per swing acak. Konteks waktu jadi filter tambahan yang nge-eliminate banyak false positive.</p>
+
+  <table>
+    <thead><tr><th>Aspek</th><th>SMT klasik</th><th>SSMT (Daye)</th></tr></thead>
+    <tbody>
+      <tr><td>Yang dibandingkan</td><td>Swing high/low</td><td>Open / close / extreme <b>per quarter</b></td></tr>
+      <tr><td>Konteks waktu</td><td>Bebas</td><td>Terikat Q1/Q2/Q3/Q4 di cycle yang dipilih</td></tr>
+      <tr><td>Validitas</td><td>Sering false positive</td><td>Lebih kuat dengan timing filter</td></tr>
+      <tr><td>Pemakaian</td><td>Konfirmasi reversal</td><td>Trigger entry akhir Q2 → awal Q3</td></tr>
+    </tbody>
+  </table>
+
+  <svg class="diagram" viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
+    <text x="450" y="24" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">Bullish SSMT Setup — NQ &amp; ES (90-min NY AM)</text>
+    <text x="120" y="50" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="600">Q1 · 06:00-07:30</text>
+    <text x="320" y="50" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="600">Q2 · 07:30-09:00</text>
+    <text x="520" y="50" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">Q3 · 09:00-10:30</text>
+    <text x="720" y="50" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="600">Q4 · 10:30-12:00</text>
+
+    <text x="40" y="100" fill="#5eead4" font-size="13" font-weight="700">NQ</text>
+    <line x1="50" y1="170" x2="850" y2="170" stroke="#222936" stroke-dasharray="3,3"/>
+    <path d="M 50,160 L 220,165 L 230,155 L 320,200 L 400,190 L 420,170 L 500,120 L 600,100 L 720,180 L 850,200" stroke="#5eead4" stroke-width="2" fill="none"/>
+    <circle cx="320" cy="200" r="6" fill="#ef4444"/>
+    <text x="330" y="205" fill="#fca5a5" font-size="11">LL · sweep</text>
+
+    <text x="40" y="270" fill="#a78bfa" font-size="13" font-weight="700">ES</text>
+    <line x1="50" y1="320" x2="850" y2="320" stroke="#222936" stroke-dasharray="3,3"/>
+    <path d="M 50,310 L 220,315 L 230,305 L 320,330 L 400,325 L 420,310 L 500,270 L 600,255 L 720,300 L 850,310" stroke="#a78bfa" stroke-width="2" fill="none"/>
+    <circle cx="320" cy="330" r="6" fill="#22c55e"/>
+    <text x="330" y="335" fill="#86efac" font-size="11">HL · gagal LL</text>
+
+    <line x1="220" y1="60" x2="220" y2="350" stroke="#222936" stroke-dasharray="3,3"/>
+    <line x1="420" y1="60" x2="420" y2="350" stroke="#222936" stroke-dasharray="3,3"/>
+    <line x1="620" y1="60" x2="620" y2="350" stroke="#222936" stroke-dasharray="3,3"/>
+
+    <circle cx="440" cy="170" r="5" fill="#5eead4"/>
+    <text x="448" y="174" fill="#5eead4" font-size="11">entry @ FVG</text>
+
+    <text x="450" y="370" text-anchor="middle" fill="#8b97a8" font-size="11">NQ bikin LL tapi ES gagal — divergence bullish, entry awal Q3 setelah MSS.</text>
+  </svg>
+
+  <h3>Workflow SSMT + QT</h3>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <h4>Tentukan HTF bias</h4>
+      <p>Cek daily true open + draw on liquidity. Pilih bias bullish atau bearish. Catat liquidity HTF yang belum disapu.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <h4>Pilih cycle yang akan ditrade</h4>
+      <p>Misal scalp NY AM → cycle reference = 90-min NY AM. Q2-nya 07:30-09:00.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <h4>Tunggu manipulation di Q2</h4>
+      <p>Selama Q2, cari sweep liquidity: premarket H/L, Asia H/L, atau session H/L sebelumnya.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      <h4>Konfirmasi pakai SSMT</h4>
+      <p>Saat sweep terjadi, bandingin dengan asset correlated. Cek apakah pair-nya juga bikin extreme yang sama atau divergence.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-body">
+      <h4>Entry di awal Q3</h4>
+      <p>Tunggu MSS di LTF (1m/5m). Entry di FVG / OB yang dibentuk oleh MSS. SL di luar swing manipulation Q2.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">6</div>
+    <div class="step-body">
+      <h4>Target &amp; manajemen</h4>
+      <p>TP utama: liquidity HTF berikutnya. Partial di liquidity terdekat, sisa runner sampai akhir Q3 atau awal Q4.</p>
+    </div>
+  </div>
+</section>
+
+<section id="correlation">
+  <div class="sect-divider"><div class="badge-num">14</div><div class="label">Correlation</div></div>
+  <h2>Asset Correlation untuk SSMT</h2>
+  <p class="lead">Pair correlated yang tepat = setengah dari SSMT. Pair salah = divergence palsu.</p>
+
+  <h3>Index Futures (US)</h3>
+  <table>
+    <thead><tr><th>Pair</th><th>Korelasi</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>ES ↔ NQ</td><td>Positif kuat</td><td>S&amp;P 500 vs Nasdaq 100 — pair klasik, paling sering dipakai</td></tr>
+      <tr><td>ES ↔ YM</td><td>Positif kuat</td><td>S&amp;P vs Dow — agak laggy, bagus untuk konfirmasi</td></tr>
+      <tr><td>NQ ↔ YM</td><td>Positif sedang</td><td>Tech vs blue chip — sering divergence di rotation day</td></tr>
+      <tr><td>RTY ↔ ES/NQ</td><td>Positif (volatile)</td><td>Russell 2000 — sentiment risk-on/off proxy</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Forex Majors</h3>
+  <table>
+    <thead><tr><th>Pair</th><th>Korelasi</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>EURUSD ↔ GBPUSD</td><td>Positif kuat</td><td>"EU/GU" — pair SSMT FX paling populer</td></tr>
+      <tr><td>EURUSD ↔ DXY</td><td>Negatif kuat</td><td>Inverse — DXY naik = EU turun</td></tr>
+      <tr><td>GBPUSD ↔ DXY</td><td>Negatif kuat</td><td>Sama seperti EU vs DXY</td></tr>
+      <tr><td>EURUSD ↔ USDCHF</td><td>Negatif kuat</td><td>Inverse — bagus konfirmasi sweep</td></tr>
+      <tr><td>AUDUSD ↔ NZDUSD</td><td>Positif kuat</td><td>Antipodean pair — risk-on proxy</td></tr>
+      <tr><td>USDJPY ↔ US10Y yield</td><td>Positif sedang</td><td>Yield naik = USDJPY naik</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Metals (XAU/XAG)</h3>
+  <table>
+    <thead><tr><th>Pair</th><th>Korelasi</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>XAUUSD ↔ XAGUSD</td><td>Positif kuat</td><td>Gold &amp; Silver — pair SSMT metals favorit</td></tr>
+      <tr><td>XAUUSD ↔ DXY</td><td>Negatif kuat</td><td>USD strength = gold turun</td></tr>
+      <tr><td>XAUUSD ↔ US10Y yield</td><td>Negatif sedang</td><td>Real yield naik = gold turun</td></tr>
+      <tr><td>XAGUSD ↔ HG (Copper)</td><td>Positif sedang</td><td>Industrial demand proxy</td></tr>
+      <tr><td>XAUXAG ratio</td><td>Indicator</td><td>Naik = risk-off, turun = risk-on</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout info">
+    <strong>Tip XAU/XAG SSMT</strong>
+    Karena silver lebih volatile, silver sering "lead" dalam grab liquidity. Kalau XAG bikin LL tapi XAU gagal LL di akhir Q2 → bullish SSMT yang reliable. Sebaliknya XAU bikin HH tapi XAG gagal HH → bearish.
+  </div>
+
+  <h3>Energy &amp; Crypto</h3>
+  <table>
+    <thead><tr><th>Pair</th><th>Korelasi</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>CL (WTI) ↔ BZ (Brent)</td><td>Positif kuat</td><td>Pair oil klasik</td></tr>
+      <tr><td>CL ↔ CAD pairs</td><td>Positif sedang</td><td>USDCAD inverse, CADJPY positif</td></tr>
+      <tr><td>BTC ↔ ETH</td><td>Positif kuat</td><td>Pair crypto SSMT utama</td></tr>
+      <tr><td>BTC ↔ TOTAL3 (alts)</td><td>Positif sedang</td><td>Alt season indicator</td></tr>
+      <tr><td>BTC ↔ NQ</td><td>Positif (macro)</td><td>Risk asset proxy — valid di hari news macro</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>Pair yang harus dihindari</strong>
+    Hindari pair tanpa korelasi struktural: ES vs CL, BTC vs XAU, EURUSD vs NQ. Divergence di pair non-correlated = noise, bukan sinyal.
+  </div>
+</section>
+
+<section id="silverbullet">
+  <div class="sect-divider"><div class="badge-num">15</div><div class="label">Silver Bullet</div></div>
+  <h2>Silver Bullet Strategy</h2>
+  <p class="lead">Strategi ICT yang paling terkenal — entry presisi di window 1 jam tertentu dengan setup FVG sederhana. Tingkat win-rate tinggi karena dipakai di waktu yang algoritmik (overlap killzone + macro).</p>
+
+  <h3>Three Silver Bullet Windows (NY Time)</h3>
+  <table>
+    <thead><tr><th>Window</th><th>Waktu</th><th>Sesi</th></tr></thead>
+    <tbody>
+      <tr><td>London Silver Bullet</td><td>03:00 — 04:00</td><td>London (jarang dipakai)</td></tr>
+      <tr><td><strong>NY AM Silver Bullet ★</strong></td><td>10:00 — 11:00</td><td>NY post-cash-open (favorit)</td></tr>
+      <tr><td>NY PM Silver Bullet</td><td>14:00 — 15:00</td><td>NY PM</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Setup Silver Bullet</h3>
+  <ol>
+    <li>Tentukan bias dari swing HTF + draw on liquidity.</li>
+    <li>Tunggu masuk window Silver Bullet.</li>
+    <li>Cari sweep liquidity (premarket H/L atau session H/L).</li>
+    <li>Setelah sweep, tunggu MSS di LTF (1m / 5m).</li>
+    <li>Entry di FVG yang dibentuk oleh MSS displacement.</li>
+    <li>SL di luar swing yang sweep tadi.</li>
+    <li>Target: liquidity berikutnya di arah trade.</li>
+  </ol>
+
+  <div class="callout success">
+    <strong>Kenapa kerja</strong>
+    Window 10:00-11:00 NY adalah overlap dari NY AM Macro 2 (09:50-10:10), Q4 awal dari 90-min NY AM cycle, dan masih dalam NY AM Killzone. Triple confluence — algorithmic delivery hampir selalu bersih di window ini.
+  </div>
+</section>
+
+<section id="judas">
+  <div class="sect-divider"><div class="badge-num">16</div><div class="label">Judas Swing</div></div>
+  <h2>Judas Swing</h2>
+  <p class="lead"><strong>Judas Swing</strong> = false move di awal sesi yang menipu retail trader. Nama dari "Judas" yang mengkhianati Yesus — gerakan ini mengkhianati arah sebenarnya.</p>
+
+  <h3>Karakteristik</h3>
+  <ul>
+    <li>Terjadi di awal sesi (London open atau NY open).</li>
+    <li>Push tajam ke satu arah, biasanya untuk grab liquidity.</li>
+    <li>Setelah liquidity disapu, harga berbalik tajam ke arah sebenarnya.</li>
+    <li>Durasi 30 menit – 2 jam.</li>
+  </ul>
+
+  <h3>Standard Judas Swing Times</h3>
+  <table>
+    <thead><tr><th>Sesi</th><th>Window Judas</th></tr></thead>
+    <tbody>
+      <tr><td>London Open</td><td>02:00 — 03:00 NY</td></tr>
+      <tr><td>NY Open</td><td>09:30 — 10:00 NY (cash open)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Trading Judas Swing</h3>
+  <ol>
+    <li>Tentukan bias HTF.</li>
+    <li>Saat sesi mulai, harga push ke arah <em>berlawanan</em> bias.</li>
+    <li>Tunggu sweep liquidity (Asia H/L untuk London, premarket H/L untuk NY).</li>
+    <li>Entry saat harga reverse — MSS di LTF + FVG/OB.</li>
+    <li>SL di luar judas extreme. TP di liquidity arah bias.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Hubungan dengan Quarterly Theory</strong>
+    Judas Swing pada dasarnya adalah <strong>fase M (Manipulation)</strong> dari Q2 cycle. ICT Judas Swing fokus ke window spesifik di London/NY open, sedangkan QT memperluasnya ke semua timeframe.
+  </div>
+</section>
+
+<section id="turtlesoup">
+  <div class="sect-divider"><div class="badge-num">17</div><div class="label">Turtle Soup</div></div>
+  <h2>Turtle Soup</h2>
+  <p class="lead">Setup reversal klasik: harga break key level (high atau low) <em>palsu</em>, kemudian langsung balik. Nama dari strategi anti-"Turtle Trading" — yang aslinya trade breakout, ICT trade <em>fakeouts</em>.</p>
+
+  <h3>Setup Turtle Soup</h3>
+  <ol>
+    <li>Identifikasi key level: PDH, PDL, swing high, swing low, atau equal highs/lows.</li>
+    <li>Tunggu harga break key level (sweep liquidity).</li>
+    <li>Watch for <strong>failure to follow through</strong> — close back inside dalam 1-3 candle.</li>
+    <li>Entry reversal saat MSS di LTF konfirmasi balik arah.</li>
+    <li>SL di luar swept level. TP di key level berikutnya berlawanan.</li>
+  </ol>
+
+  <h3>Confluence yang Memperkuat Turtle Soup</h3>
+  <ul>
+    <li>Sweep terjadi di <strong>killzone</strong> (London/NY open).</li>
+    <li>Swept level adalah <strong>equal highs/lows</strong> yang jelas.</li>
+    <li>Confluence dengan <strong>OB / FVG</strong> di sisi sebaliknya.</li>
+    <li><strong>SSMT divergence</strong> dengan asset correlated.</li>
+    <li>Reverse candle adalah <strong>displacement</strong> yang tegas.</li>
+  </ul>
+</section>
+
+<section id="models">
+  <div class="sect-divider"><div class="badge-num">18</div><div class="label">Entry Models</div></div>
+  <h2>Entry Models Lengkap</h2>
+  <p class="lead">Sintesis dari semua model entry ICT. Pilih satu, master sampai konsisten, baru tambah variasi.</p>
+
+  <h3>Model 1 — Standard ICT Entry</h3>
+  <pre><code>1. HTF bias dari draw on liquidity
+2. Tunggu sweep liquidity di key level
+3. MSS di LTF (1m / 5m)
+4. Entry di FVG / OB dari MSS
+5. SL di luar swept low/high
+6. TP di liquidity HTF berikutnya</code></pre>
+
+  <h3>Model 2 — OTE Continuation</h3>
+  <pre><code>1. Tentukan trend HTF (BOS confirmation)
+2. Tunggu retracement
+3. Mark fib dari swing terakhir
+4. Entry di zone 61.8% — 79% (OTE)
+5. Konfirmasi: ada OB/FVG di zone OTE
+6. SL di luar swing extreme
+7. TP: 0%, -0.27, -0.62, -1.0</code></pre>
+
+  <h3>Model 3 — Quarterly Theory + SSMT (Daye)</h3>
+  <pre><code>1. HTF bias dari true open + DOL
+2. Pilih cycle reference (90-min biasanya NY AM)
+3. Q1: observe accumulation
+4. Q2: tunggu manipulation + sweep
+5. Konfirmasi SSMT divergence dengan correlated pair
+6. MSS di LTF saat Q2 berakhir
+7. Entry di FVG di awal Q3
+8. TP di liquidity HTF, exit sebelum Q4</code></pre>
+
+  <h3>Model 4 — Silver Bullet</h3>
+  <pre><code>1. Bias HTF
+2. Masuk window 10:00-11:00 NY (NY AM SB)
+3. Identify FVG yang baru terbentuk dari MSS
+4. Entry di FVG, SL di luar swing
+5. TP di liquidity terdekat (PDH/PDL/equal highs-lows)</code></pre>
+
+  <h3>Model 5 — Turtle Soup (Reversal)</h3>
+  <pre><code>1. Identify equal highs/lows atau key swing
+2. Tunggu sweep level itu
+3. Failure to follow through (close back inside)
+4. MSS reversal di LTF
+5. Entry di FVG/OB sisi sebaliknya
+6. SL di luar swept extreme
+7. TP di liquidity berlawanan</code></pre>
+
+  <h3>Model 6 — Breaker Block Reversal</h3>
+  <pre><code>1. Identify OB yang baru di-break (violated)
+2. Tunggu retest dari sisi sebaliknya
+3. Konfirmasi: SSMT atau MSS di LTF
+4. Entry di OB yang sekarang jadi breaker
+5. SL di luar breaker block
+6. TP di liquidity HTF arah breaker</code></pre>
+
+  <h3>Hierarki Confluence</h3>
+  <table>
+    <thead><tr><th>Setup</th><th>Confluence Score</th></tr></thead>
+    <tbody>
+      <tr><td>FVG only</td><td>2/10 — skip</td></tr>
+      <tr><td>FVG + OB</td><td>4/10 — weak</td></tr>
+      <tr><td>FVG + OB + Killzone</td><td>6/10 — okay</td></tr>
+      <tr><td>FVG + OB + Killzone + SSMT</td><td>8/10 — good</td></tr>
+      <tr><td>FVG + OB + Killzone + SSMT + Macros + QT Q3 entry</td><td>10/10 — A+ setup</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout success">
+    <strong>Aturan emas</strong>
+    Hanya trade setup ≥ 7/10 confluence. Skip yang lain. Ini bukan tentang trade lebih banyak, tapi trade lebih bersih.
+  </div>
+</section>
+
+<section id="bias">
+  <div class="sect-divider"><div class="badge-num">19</div><div class="label">Daily Bias</div></div>
+  <h2>Daily Bias &amp; Draw On Liquidity</h2>
+  <p class="lead">Sebelum trade, harus tahu <strong>arah</strong> bias hari ini dan <strong>target</strong> liquidity yang dituju harga. Tanpa ini, semua entry model jadi judi.</p>
+
+  <h3>Membuat Daily Bias</h3>
+  <ol>
+    <li><strong>Cek HTF structure</strong> — daily &amp; 4H. Bullish/bearish/ranging?</li>
+    <li><strong>Cek daily true open</strong> — harga di atas atau di bawah?</li>
+    <li><strong>Identify HTF liquidity</strong> — PWH/PWL, monthly H/L, equal highs/lows.</li>
+    <li><strong>Mark unmitigated FVG / OB</strong> di HTF — sering jadi target.</li>
+    <li><strong>Cek correlated assets</strong> — apakah confirm bias atau divergence (SSMT HTF)?</li>
+    <li><strong>Cek economic calendar</strong> — high impact news bisa override bias.</li>
+  </ol>
+
+  <h3>Draw On Liquidity (DOL)</h3>
+  <p><strong>DOL</strong> = ke mana harga "ditarik" hari ini. Biasanya liquidity HTF terdekat yang belum disapu.</p>
+  <ul>
+    <li>Bullish bias → DOL biasanya BSL (PDH, equal highs, PWH).</li>
+    <li>Bearish bias → DOL biasanya SSL (PDL, equal lows, PWL).</li>
+    <li>Range bias → DOL bisa kedua sisi (sweep dulu, baru reverse).</li>
+  </ul>
+
+  <h3>Daily Bias Template</h3>
+  <pre><code>Tanggal: ____
+Asset: ____
+HTF Trend (Daily): bullish / bearish / range
+HTF Trend (4H): bullish / bearish / range
+Daily True Open: ____
+Posisi sekarang: di atas / di bawah TO
+Bias: BULLISH / BEARISH / NEUTRAL
+
+DOL Primary: ____ (level harga)
+DOL Secondary: ____ (level harga)
+
+Unmitigated HTF FVG: ____ — ____
+Unmitigated HTF OB: ____ — ____
+
+News today: ____ (jam dan event)
+SSMT pair: ____ vs ____
+
+Plan: ____
+Setup yang dicari: ____
+Invalid kalau: ____</code></pre>
+</section>
+
+<section id="risk">
+  <div class="sect-divider"><div class="badge-num">20</div><div class="label">Risk Management</div></div>
+  <h2>Risk Management ICT</h2>
+  <p class="lead">Strategi terbaik tanpa risk management = bangkrut cepat. ICT adalah strategi high-frequency, jadi kontrol risk sangat krusial.</p>
+
+  <h3>Aturan Inti</h3>
+  <ul>
+    <li><strong>Risk per trade:</strong> 0.5 — 1% maksimum.</li>
+    <li><strong>Max trade per day:</strong> 2 — 3 setup. Lebih banyak = overtrading.</li>
+    <li><strong>Max consecutive losses:</strong> 2 loss → stop trading hari itu.</li>
+    <li><strong>Daily loss limit:</strong> 2 — 3% dari account. Reach limit = close terminal.</li>
+    <li><strong>Weekly loss limit:</strong> 5 — 6%. Reach = stop seminggu, evaluate journal.</li>
+    <li><strong>Min RR:</strong> 1:2. Setup 1:1 atau lebih kecil = skip.</li>
+  </ul>
+
+  <h3>Position Sizing Formula</h3>
+  <pre><code>Position size = (Account × Risk %) / Stop Loss (in price/pips)
+
+Contoh:
+Account = $10,000
+Risk = 1% = $100
+SL = 25 pips di EURUSD
+1 standard lot = $10/pip
+
+Position = $100 / (25 × $10) = 0.4 lot</code></pre>
+
+  <h3>Stop Loss Placement</h3>
+  <ul>
+    <li><strong>Di atas/bawah swing manipulation</strong> — bukan di tengahnya.</li>
+    <li><strong>Di luar OB/FVG zone</strong> — bukan tepat di edge.</li>
+    <li><strong>Berikan buffer 2-5 pips</strong> untuk wick/slippage.</li>
+    <li>Lebih baik <strong>size kecil + SL longgar</strong> daripada size besar + SL mepet (sering kena stop hunt).</li>
+  </ul>
+
+  <h3>Take Profit Strategy</h3>
+  <ul>
+    <li><strong>TP1 (50% posisi):</strong> liquidity terdekat (1:1 atau 1:1.5 RR). Lock profit.</li>
+    <li><strong>TP2 (30% posisi):</strong> liquidity HTF (1:2 atau 1:3 RR).</li>
+    <li><strong>Runner (20% posisi):</strong> trailing stop, target ekstrem (1:5+).</li>
+    <li>Setelah TP1, geser SL ke <strong>break-even</strong> minimal.</li>
+  </ul>
+
+  <h3>Mental &amp; Behavior Rules</h3>
+  <ul>
+    <li>Tidak ada <strong>revenge trade</strong>. Loss itu cost of business.</li>
+    <li>Tidak ada <strong>FOMO entry</strong>. Kalau setup udah lewat, biarkan. Tunggu setup berikutnya.</li>
+    <li>Tidak ada <strong>moving stop loss</strong> melawan posisi. SL is sacred.</li>
+    <li>Tidak ada <strong>averaging down</strong>. Salah ya salah, exit bersih.</li>
+    <li>Wajib <strong>trading journal</strong>. Setiap trade dicatat, di-review weekly.</li>
+  </ul>
+
+  <div class="callout danger">
+    <strong>Tanda overtrading</strong>
+    Kalau kamu trade lebih dari 3 setup per hari, atau force entry karena "bosen", atau average down loser — stop. Itu bukan trading, itu gambling. ICT adalah strategi sniper, bukan machine gun.
+  </div>
+</section>
+
+<section id="playbook">
+  <div class="sect-divider"><div class="badge-num">21</div><div class="label">Playbook</div></div>
+  <h2>Playbook Praktis</h2>
+  <p class="lead">Skenario konkret yang bisa langsung dipakai. Format: <em>kondisi → langkah → entry → manajemen</em>.</p>
+
+  <h3>Skenario 1 — NY AM Bullish Index (NQ)</h3>
+  <div class="scenario">06:00  <span class="cyan">Asia low di 21,300, premarket bouncing</span>
+07:30  <span class="yellow">Q2 mulai — NQ drop, sweep premarket low di 21,280</span>
+       <span class="green">ES drop tapi STAY ABOVE premarket low (HL)</span>
+       <span class="green">✓ Bullish SSMT confirmed</span>
+08:45  NQ 1m bikin <span class="cyan">MSS</span> ke atas, FVG di 21,295-21,300
+09:00  <span class="green">Q3 mulai · NY AM Macro 1 active (08:50-09:10)</span>
+09:05  Entry long di FVG 21,300, SL 21,275
+09:30  Cash open, expansion ke 21,360 (premarket high)
+10:15  TP1 penuh, atau partial + trail
+10:30  <span class="yellow">Q4 mulai — close runner, hindari lunch fade</span></div>
+
+  <h3>Skenario 2 — XAU Bearish (Metals SSMT)</h3>
+  <div class="scenario">07:00  <span class="cyan">XAU di area resistance 2,650, grinding</span>
+07:30  <span class="yellow">Q2 — XAU push HH ke 2,655 (sweep equal highs)</span>
+       <span class="red">XAG gagal HH, di bawah swing high sebelumnya</span>
+       <span class="red">✓ Bearish SSMT confirmed</span>
+08:50  XAU 5m MSS bawah, FVG 2,652-2,654
+09:00  <span class="green">Q3 mulai</span>
+09:10  Entry short di FVG 2,653, SL 2,658
+10:00  TP1 di 2,640 (premarket low)
+10:45  <span class="yellow">Q4 — partial taken, trail SL ke BE</span>
+11:30  Reach 2,632 (PDL), full TP</div>
+
+  <h3>Skenario 3 — Silver Bullet NY AM (EURUSD)</h3>
+  <div class="scenario">07:00  <span class="cyan">EU bias bullish dari daily TO + 4H BOS up</span>
+09:30  <span class="cyan">Cash open NY, EU push tipis ke atas</span>
+10:00  <span class="green">Silver Bullet window mulai (10:00-11:00)</span>
+10:15  EU sweep equal lows kecil di 1.0830
+10:30  1m MSS up + FVG di 1.0834-1.0838
+10:35  Entry long 1.0836, SL 1.0826 (10 pips)
+       Target: 1.0860 (premarket high)
+11:00  <span class="yellow">SB window selesai</span>
+11:10  TP1 hit, partial + trail
+11:30  TP2 di 1.0875 (PDH)</div>
+
+  <h3>Skenario 4 — Turtle Soup Reversal (BTC)</h3>
+  <div class="scenario">04:00  <span class="cyan">BTC equal highs di 68,500 (4 kali test)</span>
+07:30  <span class="yellow">London open: BTC push 68,650 (sweep equal highs)</span>
+08:00  <span class="red">Failure to follow through — close back below 68,500</span>
+       <span class="red">ETH gagal HH (SSMT bearish)</span>
+08:15  5m MSS bawah, FVG 68,400-68,500
+08:30  Entry short di FVG 68,450, SL 68,700
+       Target: PDL di 67,200
+10:00  Hit 67,800 (TP1, partial)
+12:00  Hit 67,200 PDL, full TP</div>
+
+  <h3>Skenario 5 — XAMD Day NY PM (FX)</h3>
+  <div class="scenario">23:00  <span class="cyan">EU consolidation Asia tipis</span>
+00:00  <span class="cyan">Daily TO 1.0850</span>
+01:30  <span class="cyan">London Q2 — TIDAK ada manipulation jelas</span>
+       <span class="cyan">EU range bound → indikasi XAMD</span>
+06:00  <span class="cyan">NY AM Q1 — masih ranging</span>
+07:30  <span class="yellow">Q2 NY AM — EU push HH 1.0875 (sweep Asia high)</span>
+       <span class="red">GU gagal HH (bearish SSMT)</span>
+08:45  EU 1m MSS down, FVG 1.0870
+09:05  Entry short, SL 1.0880, target 1.0830
+12:00  <span class="green">Q4 daily start (NY PM) — distribution real</span>
+14:30  Hit 1.0830, full TP</div>
+</section>
+
+<section id="pitfalls">
+  <div class="sect-divider"><div class="badge-num">22</div><div class="label">Pitfalls</div></div>
+  <h2>Pitfalls &amp; Common Mistakes</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>1. Force entry tanpa setup</h4>
+      <p style="margin:0">Bosen nunggu? Skip. Setup datang sendiri, jangan dipaksa. ICT trader sniper, bukan day trader retail.</p>
+    </div>
+    <div class="card">
+      <h4>2. Trade tanpa HTF bias</h4>
+      <p style="margin:0">Setup LTF tanpa bias HTF = 50/50. Selalu mulai dari atas (daily/4H) ke bawah (15m/5m/1m).</p>
+    </div>
+    <div class="card">
+      <h4>3. SL terlalu mepet</h4>
+      <p style="margin:0">Sweep di Q2 bisa volatile. SL di luar swing manipulation, bukan di tengahnya. Buffer 2-5 pips minimum.</p>
+    </div>
+    <div class="card">
+      <h4>4. Ignore high impact news</h4>
+      <p style="margin:0">FOMC, CPI, NFP bisa skip cycle dan invalidate setup. Cek economic calendar setiap hari.</p>
+    </div>
+    <div class="card">
+      <h4>5. Pair SSMT salah</h4>
+      <p style="margin:0">ES-NQ valid, ES-CL bukan. EU-GU valid, EU-NQ cuma di hari macro. Gunakan pair correlated structural.</p>
+    </div>
+    <div class="card">
+      <h4>6. Holding lewat Q4</h4>
+      <p style="margin:0">Q3 udah expand → Q4 sering reversal. Partial di liquidity terdekat, runner sampe sesi berikutnya.</p>
+    </div>
+    <div class="card">
+      <h4>7. Mark OB/FVG sembarangan</h4>
+      <p style="margin:0">OB harus dari candle terakhir berlawanan sebelum displacement. FVG harus 3-candle gap. Jangan asal mark.</p>
+    </div>
+    <div class="card">
+      <h4>8. Pakai semua model sekaligus</h4>
+      <p style="margin:0">Pilih 1-2 model, master sampai konsisten 3-6 bulan, baru tambah. Multi-strategy = no strategy.</p>
+    </div>
+    <div class="card">
+      <h4>9. Skip journal</h4>
+      <p style="margin:0">Tanpa journal, kamu nggak tahu pola loss-mu. Wajib catat: setup, entry, SL, TP, hasil, dan emosi setiap trade.</p>
+    </div>
+    <div class="card">
+      <h4>10. Revenge trading</h4>
+      <p style="margin:0">Loss → emosi → trade impulsif → loss lagi. Daily loss limit ada untuk mencegah ini. Honor it.</p>
+    </div>
+    <div class="card">
+      <h4>11. Salah tafsir CHoCH vs BOS</h4>
+      <p style="margin:0">CHoCH = potensi reversal (struktur kecil). BOS = continuation. Salah identify = salah arah.</p>
+    </div>
+    <div class="card">
+      <h4>12. Backtest kurang</h4>
+      <p style="margin:0">Sebelum live, backtest minimal 50-100 setup di replay mode. Pastikan paham edge-nya, bukan cuma teori.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cheatsheet">
+  <div class="sect-divider"><div class="badge-num">23</div><div class="label">Cheatsheet</div></div>
+  <h2>Cheatsheet — Print &amp; Tempel di Monitor</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Pre-Session Checklist</h4>
+      <ul style="margin:0;font-size:14px">
+        <li>☐ Daily true open marked (00:00 NY)</li>
+        <li>☐ PDH, PDL, PWH, PWL identified</li>
+        <li>☐ Unmitigated HTF FVG &amp; OB marked</li>
+        <li>☐ HTF bias decided (bullish/bearish/range)</li>
+        <li>☐ 90-min cycle vertical lines plotted</li>
+        <li>☐ SSMT pair on chart (ES+NQ, XAU+XAG, etc.)</li>
+        <li>☐ Economic calendar checked</li>
+        <li>☐ Killzone & macros times noted</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Entry Trigger Checklist</h4>
+      <ul style="margin:0;font-size:14px">
+        <li>☐ Sedang di Q2 cycle yang ditrade?</li>
+        <li>☐ Sweep liquidity terjadi?</li>
+        <li>☐ SSMT divergence dengan correlated pair?</li>
+        <li>☐ MSS / CHoCH di LTF konfirmasi?</li>
+        <li>☐ FVG / OB sebagai entry zone?</li>
+        <li>☐ Confluence ≥ 7/10?</li>
+        <li>☐ SL ≤ 1% account risk?</li>
+        <li>☐ TP di liquidity HTF jelas?</li>
+        <li>☐ RR minimal 1:2?</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Quick Reference</h3>
+  <table>
+    <thead><tr><th>Konsep</th><th>Aksi</th></tr></thead>
+    <tbody>
+      <tr><td><b>BOS</b></td><td>Continuation — break swing searah trend</td></tr>
+      <tr><td><b>MSS / CHoCH</b></td><td>Reversal — break swing melawan trend</td></tr>
+      <tr><td><b>OB</b></td><td>Candle terakhir berlawanan sebelum displacement</td></tr>
+      <tr><td><b>FVG</b></td><td>Gap 3-candle inefficiency</td></tr>
+      <tr><td><b>OTE</b></td><td>Zone fib 61.8% — 79%, sweet spot 70.5%</td></tr>
+      <tr><td><b>PO3</b></td><td>Accumulation → Manipulation → Distribution</td></tr>
+      <tr><td><b>AMDX</b></td><td>D di Q3 — entry akhir Q2, exit akhir Q3</td></tr>
+      <tr><td><b>XAMD</b></td><td>D di Q4 — entry akhir Q3, exit akhir Q4</td></tr>
+      <tr><td><b>True Open</b></td><td>Awal Q2 — bias dari posisi harga relatif TO</td></tr>
+      <tr><td><b>SSMT</b></td><td>Divergence per quarter, bukan per swing acak</td></tr>
+      <tr><td><b>Q2 NY AM</b></td><td>07:30-09:00 NY — manipulation window</td></tr>
+      <tr><td><b>Q3 NY AM</b></td><td>09:00-10:30 NY — sweet spot entry</td></tr>
+      <tr><td><b>NY AM Macro 1</b></td><td>08:50-09:10 — algorithmic delivery window</td></tr>
+      <tr><td><b>Silver Bullet</b></td><td>10:00-11:00 NY (NY AM)</td></tr>
+      <tr><td><b>Best pair index</b></td><td>ES ↔ NQ</td></tr>
+      <tr><td><b>Best pair FX</b></td><td>EU ↔ GU, EU ↔ DXY (inverse)</td></tr>
+      <tr><td><b>Best pair metals</b></td><td>XAU ↔ XAG</td></tr>
+      <tr><td><b>Best pair crypto</b></td><td>BTC ↔ ETH</td></tr>
+      <tr><td><b>Risk per trade</b></td><td>0.5 — 1% max</td></tr>
+      <tr><td><b>Daily loss limit</b></td><td>2 — 3%</td></tr>
+      <tr><td><b>Min RR</b></td><td>1:2</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="glossary">
+  <div class="sect-divider"><div class="badge-num">24</div><div class="label">Glossary</div></div>
+  <h2>Glossary — Kamus Istilah ICT</h2>
+  <dl class="glossary">
+    <dt>ICT</dt><dd>Inner Circle Trader — framework trading oleh Michael J. Huddleston.</dd>
+    <dt>Smart Money</dt><dd>Institusi besar (banks, hedge funds, market makers) yang menggerakkan harga dengan order besar.</dd>
+    <dt>Retail Trader</dt><dd>Trader individu — sering jadi "exit liquidity" untuk smart money.</dd>
+    <dt>BOS</dt><dd>Break of Structure — harga break swing high/low searah trend, konfirmasi continuation.</dd>
+    <dt>MSS</dt><dd>Market Structure Shift — harga break swing melawan trend, konfirmasi reversal.</dd>
+    <dt>CHoCH</dt><dd>Change of Character — sinonim MSS, sering dipakai untuk break struktur kecil pertama.</dd>
+    <dt>OB (Order Block)</dt><dd>Candle terakhir berlawanan arah sebelum displacement yang break struktur.</dd>
+    <dt>FVG (Fair Value Gap)</dt><dd>Gap 3-candle: ketidakseimbangan harga akibat pergerakan impulsif.</dd>
+    <dt>IFVG</dt><dd>Inversion FVG — FVG yang sudah di-violate, fungsi support/resistance terbalik.</dd>
+    <dt>BPR</dt><dd>Balanced Price Range — overlap bullish &amp; bearish FVG di area harga sama.</dd>
+    <dt>Liquidity</dt><dd>Stop loss / order pending yang menumpuk di key level.</dd>
+    <dt>BSL / SSL</dt><dd>Buy-side / Sell-side Liquidity — stops di atas/bawah swing.</dd>
+    <dt>DOL (Draw On Liquidity)</dt><dd>Target liquidity ke mana harga "ditarik" hari itu.</dd>
+    <dt>Sweep / Liquidity Grab</dt><dd>Pergerakan untuk grab stop loss di key level, biasanya diikuti reversal.</dd>
+    <dt>Premium / Discount</dt><dd>Setengah atas / setengah bawah range harga.</dd>
+    <dt>EQ (Equilibrium)</dt><dd>Level 50% dari range — fair value mid-point.</dd>
+    <dt>OTE</dt><dd>Optimal Trade Entry — fib 61.8% — 79%, sweet spot 70.5%.</dd>
+    <dt>PO3</dt><dd>Power of Three — Accumulation, Manipulation, Distribution.</dd>
+    <dt>AMD</dt><dd>Singkatan PO3.</dd>
+    <dt>AMDX</dt><dd>Quarterly Theory pattern — A→M→D→X (distribution di Q3).</dd>
+    <dt>XAMD</dt><dd>Quarterly Theory pattern reversal-led — X→A→M→D (distribution di Q4).</dd>
+    <dt>True Open</dt><dd>Open price awal Q2 cycle (bukan candle open yang terlihat).</dd>
+    <dt>SMT</dt><dd>Smart Money Technique divergence — divergence antara correlated assets.</dd>
+    <dt>SSMT</dt><dd>Sequential SMT — SMT versi Daye, dibandingkan per quarter.</dd>
+    <dt>Killzone</dt><dd>Window waktu volatilitas tinggi (Asia, London, NY AM, dll).</dd>
+    <dt>Macro</dt><dd>Window 20-menit di mana algoritma "deliver price" — displacement &amp; setup ICT klasik.</dd>
+    <dt>Judas Swing</dt><dd>False move di awal sesi untuk grab liquidity sebelum real move.</dd>
+    <dt>Silver Bullet</dt><dd>Strategi entry FVG di window 1 jam (10:00-11:00 NY paling populer).</dd>
+    <dt>Turtle Soup</dt><dd>Setup reversal — sweep level palsu lalu balik.</dd>
+    <dt>Breaker Block</dt><dd>OB yang sudah di-violate, retest dari sisi sebaliknya jadi support/resistance baru.</dd>
+    <dt>Mitigation</dt><dd>Saat harga balik tap OB/FVG sebelum lanjut ke arah trade.</dd>
+    <dt>Displacement</dt><dd>Candle impulsive yang break struktur dengan body besar.</dd>
+    <dt>PDH / PDL</dt><dd>Previous Day High / Low.</dd>
+    <dt>PWH / PWL</dt><dd>Previous Week High / Low.</dd>
+    <dt>Equal Highs / Lows</dt><dd>Multiple swing yang reach harga hampir sama — magnet liquidity kuat.</dd>
+    <dt>Premarket H/L</dt><dd>High &amp; Low yang terbentuk sebelum cash open NY.</dd>
+    <dt>Cash Open</dt><dd>09:30 NY — pembukaan resmi NYSE/NASDAQ.</dd>
+  </dl>
+</section>
+
+<footer>
+  <p>
+    <span class="badge">ICT Framework</span>
+    <span class="badge">Quarterly Theory</span>
+    <span class="badge">Smart Money</span>
+    <span class="badge">SSMT</span>
+    <span class="badge">Daye</span>
+    <span class="badge">Michael Huddleston</span>
+  </p>
+  <p style="margin-top:10px">Dokumen rangkuman pribadi · Bukan financial advice · Trade at your own risk</p>
+  <p style="margin-top:8px;font-size:11.5px;opacity:.7">Sumber konsep: Michael J. Huddleston (Inner Circle Trader) · TraderDaye (X / Twitter) · Komunitas ICT</p>
+</footer>
+
+</div>
+
+<div class="floating-tools" aria-label="Quick actions">
+  <button class="float-btn" id="topBtn" title="Kembali ke atas">↑</button>
+</div>
+<script>
+  const progressBar = document.getElementById('progressBar');
+  const searchInput = document.getElementById('sectionSearch');
+  const noResults = document.getElementById('noResults');
+  const sections = [...document.querySelectorAll('section')];
+  const tocLinks = [...document.querySelectorAll('nav.toc a')];
+  const topBtn = document.getElementById('topBtn');
+
+  function updateProgress(){
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = height > 0 ? (scrollTop / height) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+
+  function updateActiveToc(){
+    let current = '';
+    for (const section of sections){
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 140 && rect.bottom >= 140){ current = section.id; break; }
+    }
+    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+
+  function filterSections(){
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    sections.forEach(section => {
+      const text = section.innerText.toLowerCase();
+      const match = !q || text.includes(q);
+      section.classList.toggle('hidden-by-search', !match);
+      if (match) visible++;
+    });
+    tocLinks.forEach(a => {
+      const target = document.querySelector(a.getAttribute('href'));
+      a.style.display = target && !target.classList.contains('hidden-by-search') ? '' : 'none';
+    });
+    noResults.classList.toggle('show', q && visible === 0);
+  }
+
+  window.addEventListener('scroll', () => { updateProgress(); updateActiveToc(); }, { passive:true });
+  searchInput.addEventListener('input', filterSections);
+  topBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+  updateProgress();
+  updateActiveToc();
+</script>
+
+</body>
+</html>
